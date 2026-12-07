@@ -151,3 +151,4 @@ hints and the test inputs were written for this project. List anything else
 reused here before submitting.
 
 ## Privacy
+Demo uses invented course materials only. Audio is never stored. Uploaded materials stay private to the student who uploaded them.
