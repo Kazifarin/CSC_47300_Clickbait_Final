@@ -1,0 +1,46 @@
+{
+  "language": "fr",
+  "_review": "DRAFT, not yet reviewed by a native speaker (P5.2). Keep math notation and SHOW_CORRECTED_STEP unchanged. Reviewer: initial and date here when approved.",
+  "hints": {
+    "ibp_u_dv_product": [
+      "Demande à l'élève de multiplier son u par sa partie dv et de comparer avec l'intégrande.",
+      "u et dv doivent découper l'intégrande exactement : u fois dv redonne tout ce qui est sous le signe intégral, dx compris.",
+      "SHOW_CORRECTED_STEP"
+    ],
+    "ibp_du": [
+      "Demande quelle est la dérivée de u.",
+      "du vaut u' fois dx.",
+      "SHOW_CORRECTED_STEP"
+    ],
+    "ibp_v": [
+      "Demande à l'élève de dériver son v et de le comparer avec dv.",
+      "v doit être une primitive de la partie dv.",
+      "SHOW_CORRECTED_STEP"
+    ],
+    "ibp_sign": [
+      "Demande quel signe se place devant l'intégrale.",
+      "L'intégration par parties soustrait l'intégrale de v du.",
+      "SHOW_CORRECTED_STEP"
+    ],
+    "ibp_assembly": [
+      "Demande à l'élève de montrer son u, son v et son du dans cette ligne.",
+      "La formule est uv moins l'intégrale de v du : le produit à l'extérieur, et v fois du dans l'intégrale.",
+      "SHOW_CORRECTED_STEP"
+    ],
+    "ibp_final_antiderivative": [
+      "Demande à l'élève de dériver sa réponse pour voir s'il retrouve l'intégrande.",
+      "Vérifie l'intégrale restante et les coefficients : on oublie facilement un facteur qui vient de l'intérieur d'une exponentielle ou d'une fonction trigonométrique.",
+      "SHOW_CORRECTED_STEP"
+    ],
+    "ibp_missing_constant": [
+      "Demande ce qu'il faut ajouter à la fin de toute intégrale indéfinie.",
+      "Une intégrale indéfinie est une famille de primitives, donc la réponse se termine par + C.",
+      "SHOW_CORRECTED_STEP"
+    ],
+    "unsupported_form": [
+      "Demande à l'élève de réécrire cette ligne en une seule étape.",
+      "Écris soit une affectation comme u = ..., soit une ligne qui commence par = et contient au plus une intégrale.",
+      "Montre les formes de ligne acceptées dans l'aide du cahier."
+    ]
+  }
+}

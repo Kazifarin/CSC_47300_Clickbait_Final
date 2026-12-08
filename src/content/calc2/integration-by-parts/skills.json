@@ -1,0 +1,12 @@
+{
+  "topicId": "integration-by-parts",
+  "prerequisites": ["derivatives", "u-substitution"],
+  "skills": [
+    { "id": "choose-method", "name": "Recognize when integration by parts fits" },
+    { "id": "choose-u-dv", "name": "Choose u and dv" },
+    { "id": "find-du-v", "name": "Find du and v" },
+    { "id": "apply-sign", "name": "Assemble uv minus the integral of v du" },
+    { "id": "finish-integral", "name": "Evaluate the remaining integral" },
+    { "id": "constant-or-bounds", "name": "Add + C or apply the bounds" }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "language": "en",
+  "_note": "P3.1. Level 1: a question that points at the step. Level 2: the rule, never the answer. Level 3: SHOW_CORRECTED_STEP shows the checked correct line on the pad. Levels 1 and 2 never contain math for the specific problem.",
+  "hints": {
+    "ibp_u_dv_product": [
+      "Ask the student to multiply their u by their dv part and compare it with the integrand.",
+      "u and dv must split the integrand exactly: u times dv gives back everything under the integral sign, dx included.",
+      "SHOW_CORRECTED_STEP"
+    ],
+    "ibp_du": [
+      "Ask what the derivative of u is.",
+      "du is u' times dx.",
+      "SHOW_CORRECTED_STEP"
+    ],
+    "ibp_v": [
+      "Ask the student to differentiate their v and compare it with dv.",
+      "v must be an antiderivative of the dv part.",
+      "SHOW_CORRECTED_STEP"
+    ],
+    "ibp_sign": [
+      "Ask which sign goes in front of the integral.",
+      "Integration by parts subtracts the integral of v du.",
+      "SHOW_CORRECTED_STEP"
+    ],
+    "ibp_assembly": [
+      "Ask the student to point to their u, v and du in this line.",
+      "The formula is uv minus the integral of v du: the product outside, and v times du inside the integral.",
+      "SHOW_CORRECTED_STEP"
+    ],
+    "ibp_final_antiderivative": [
+      "Ask the student to differentiate their answer and see whether it gives back the integrand.",
+      "Check the remaining integral and the coefficients: a factor from the inside of an exponential or trig function is easy to drop.",
+      "SHOW_CORRECTED_STEP"
+    ],
+    "ibp_missing_constant": [
+      "Ask what every indefinite integral needs at the end.",
+      "An indefinite integral is a family of antiderivatives, so the answer ends with + C.",
+      "SHOW_CORRECTED_STEP"
+    ],
+    "unsupported_form": [
+      "Ask the student to rewrite this line as a single step.",
+      "Write either an assignment like u = ... or a line that starts with = and has at most one integral.",
+      "Show the accepted line forms from the pad's help."
+    ]
+  }
+}

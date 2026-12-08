@@ -1,0 +1,46 @@
+{
+  "language": "es",
+  "_review": "DRAFT, not yet reviewed by a native speaker (P5.2). Keep math notation and SHOW_CORRECTED_STEP unchanged. Reviewer: initial and date here when approved.",
+  "hints": {
+    "ibp_u_dv_product": [
+      "Pide al estudiante que multiplique su u por su parte dv y lo compare con el integrando.",
+      "u y dv deben repartir el integrando exactamente: u por dv devuelve todo lo que hay bajo el signo de integral, dx incluido.",
+      "SHOW_CORRECTED_STEP"
+    ],
+    "ibp_du": [
+      "Pregunta cuál es la derivada de u.",
+      "du es u' por dx.",
+      "SHOW_CORRECTED_STEP"
+    ],
+    "ibp_v": [
+      "Pide al estudiante que derive su v y la compare con dv.",
+      "v debe ser una antiderivada de la parte dv.",
+      "SHOW_CORRECTED_STEP"
+    ],
+    "ibp_sign": [
+      "Pregunta qué signo va delante de la integral.",
+      "La integración por partes resta la integral de v du.",
+      "SHOW_CORRECTED_STEP"
+    ],
+    "ibp_assembly": [
+      "Pide al estudiante que señale su u, su v y su du en esta línea.",
+      "La fórmula es uv menos la integral de v du: el producto fuera, y v por du dentro de la integral.",
+      "SHOW_CORRECTED_STEP"
+    ],
+    "ibp_final_antiderivative": [
+      "Pide al estudiante que derive su respuesta y vea si obtiene el integrando.",
+      "Revisa la integral que queda y los coeficientes: es fácil perder un factor que viene de dentro de una exponencial o de una función trigonométrica.",
+      "SHOW_CORRECTED_STEP"
+    ],
+    "ibp_missing_constant": [
+      "Pregunta qué necesita al final toda integral indefinida.",
+      "Una integral indefinida es una familia de antiderivadas, así que la respuesta termina con + C.",
+      "SHOW_CORRECTED_STEP"
+    ],
+    "unsupported_form": [
+      "Pide al estudiante que reescriba esta línea como un solo paso.",
+      "Escribe una asignación como u = ... o una línea que empiece con = y tenga como mucho una integral.",
+      "Muestra las formas de línea aceptadas en la ayuda del cuaderno."
+    ]
+  }
+}
