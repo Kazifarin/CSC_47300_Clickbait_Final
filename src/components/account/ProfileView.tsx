@@ -96,6 +96,7 @@ export function ProfileView({ known }: { known: KnownNames }) {
           <h2 className={styles.name}>{profile.username}</h2>
           <p className={styles.dates}>
             Member since {day(profile.createdAt)} · Last login {day(profile.lastLoginAt)}
+            {profile.storage === "supabase" && " · Saved in Supabase"}
           </p>
         </div>
         <button

@@ -1,11 +1,11 @@
 import { z } from "zod";
 import { LIMITS, limitRequest } from "@/lib/server/rate-limit";
-import { getProfile, loginToken, saveItem, whoIs } from "@/lib/server/users";
+import { getProfile, loginToken, saveItem, storageName, whoIs } from "@/lib/server/users";
 
 /**
  * Dynamic route: the [username] part of the URL changes per user.
  *
- * GET /api/users/rin               →  { username, createdAt, lastLoginAt, data }
+ * GET /api/users/rin               →  { username, createdAt, lastLoginAt, data, storage }
  * PUT /api/users/rin  { key, value }  →  { ok: true }   (value null deletes the item)
  *
  * You can only read or change your own data: the login cookie must belong to
@@ -31,7 +31,7 @@ export async function GET(request: Request, ctx: RouteContext<"/api/users/[usern
   if (denied) return denied;
   const profile = await getProfile(username);
   if (!profile) return Response.json({ error: "no_user" }, { status: 404, headers: limited.headers });
-  return Response.json(profile, { headers: limited.headers });
+  return Response.json({ ...profile, storage: storageName() }, { headers: limited.headers });
 }
 
 export async function PUT(request: Request, ctx: RouteContext<"/api/users/[username]">) {

@@ -16,6 +16,7 @@
   "dependencies": {
     "@cortex-js/compute-engine": "^0.173.0",
     "@google/genai": "^3.7.0",
+    "@supabase/supabase-js": "^2.120.0",
     "geist": "^1.9.2",
     "idb-keyval": "^6.3.0",
     "katex": "^0.19.1",

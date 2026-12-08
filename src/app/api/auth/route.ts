@@ -8,7 +8,8 @@ import { logIn, loginCookie, loginToken, logOut, signUp, whoIs } from "@/lib/ser
  * POST /api/auth  { action: "logout" }  →  { username: null }
  *
  * A successful sign up or log in sets the login cookie; log out clears it.
- * The accounts themselves live in data/users.json (src/lib/server/users.ts).
+ * The accounts themselves are saved in Supabase (or data/users.json when
+ * Supabase isn't set up): see src/lib/server/users.ts.
  */
 
 const Body = z.discriminatedUnion("action", [
@@ -47,7 +48,13 @@ export async function POST(request: Request) {
     return Response.json({ username: null }, { headers });
   }
 
-  const result = body.action === "signup" ? await signUp(body.username.trim(), body.password) : await logIn(body.username.trim(), body.password);
+  let result;
+  try {
+    result = body.action === "signup" ? await signUp(body.username.trim(), body.password) : await logIn(body.username.trim(), body.password);
+  } catch (err) {
+    console.error("[auth]", err);
+    return Response.json({ error: "database", message: "The database couldn't be reached. Check the Supabase settings in .env.local." }, { status: 503, headers });
+  }
   if (!result.ok) {
     return Response.json({ error: result.error, message: MESSAGES[result.error] }, { status: result.error === "taken" ? 409 : result.error === "wrong_login" ? 401 : 400, headers });
   }

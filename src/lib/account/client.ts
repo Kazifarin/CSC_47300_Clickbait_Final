@@ -51,7 +51,7 @@ export async function saveItem(username: string, key: string, value: unknown): P
 }
 
 /** Loads the full profile for the profile page: dates plus all saved data. */
-export async function loadProfile(username: string): Promise<{ username: string; createdAt: string; lastLoginAt: string; data: Record<string, unknown> }> {
+export async function loadProfile(username: string): Promise<{ username: string; createdAt: string; lastLoginAt: string; data: Record<string, unknown>; storage?: "supabase" | "file" }> {
   const r = await fetch(`/api/users/${encodeURIComponent(username)}`, { cache: "no-store" });
   if (!r.ok) throw new Error(`Couldn't load your profile (${r.status}).`);
   return r.json();
