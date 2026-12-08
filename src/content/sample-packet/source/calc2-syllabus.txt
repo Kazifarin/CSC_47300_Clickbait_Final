@@ -1,0 +1,33 @@
+MATH 2020: Calculus II (Sample Course)
+Invented syllabus for the Course Cram demo. Not a real course.
+
+Course description
+Calculus II continues single-variable calculus: techniques of integration, applications of integration, and sequences and series.
+
+Exams and grading
+Midterm exam: covers Unit 1 (Integration Techniques) and Unit 2 (Applications of Integration). 35% of the grade.
+Final exam: cumulative, with extra weight on Unit 3 (Sequences and Series). 40% of the grade.
+Problem sets: 25% of the grade. Late problem sets are not accepted.
+
+Prerequisites
+Calculus I, including derivatives of products and compositions, and u-substitution.
+=== PAGE ===
+Schedule
+
+Unit 1: Integration Techniques (weeks 1 to 5)
+Week 1: Integration by parts. Choosing u and dv, the formula, definite integrals by parts.
+Week 2: Trigonometric integrals. Powers of sine and cosine.
+Week 3: Trigonometric substitution.
+Week 4: Partial fractions.
+Week 5: Review and Problem Set 3 due.
+
+Unit 2: Applications of Integration (weeks 6 to 9)
+Week 6: Areas between curves.
+Week 7: Volumes of revolution by disks and washers.
+Week 8: Arc length.
+Week 9: Midterm exam.
+
+Unit 3: Sequences and Series (weeks 10 to 15)
+Week 10: Sequences and their limits.
+Weeks 11 to 13: Series convergence tests: comparison, ratio and root tests.
+Weeks 14 to 15: Power series and Taylor series. Final exam.
