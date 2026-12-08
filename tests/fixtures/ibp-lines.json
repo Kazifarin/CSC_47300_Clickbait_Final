@@ -1,0 +1,30 @@
+{
+  "_note": "P1.1 labelled checker cases. `context` gives the u, dv, du, v known from earlier lines; `problem` overrides the default problem. Megabean: add 5 lines exactly as Mathpix returns them (source: \"mathpix\").",
+  "problem": "\\int x e^{2x}\\,dx",
+  "cases": [
+    { "line": "u = x,\\ dv = e^{2x}\\,dx", "expect": "verified" },
+    { "line": "du = dx,\\ v = \\tfrac12 e^{2x}", "context": { "u": "x", "dv": "e^{2x}" }, "expect": "verified" },
+    { "line": "= \\tfrac12 x e^{2x} - \\int \\tfrac12 e^{2x}\\,dx", "expect": "verified" },
+    { "line": "= \\tfrac12 x e^{2x} - \\tfrac14 e^{2x} + C", "expect": "verified" },
+    { "line": "u = e^{2x},\\ dv = x\\,dx", "expect": "verified", "note": "valid but unhelpful choice" },
+    { "line": "\\int x e^{2x}\\,dx = \\frac{x e^{2x}}{2} - \\frac{1}{2}\\int e^{2x}\\,dx", "expect": "verified", "note": "restated integral on the left, constant outside the integral" },
+    { "line": "= \\frac{1}{4}e^{2x}(2x-1) + C", "expect": "verified", "note": "factored final answer" },
+    { "line": "v = \\frac{e^{2x}}{2}", "context": { "dv": "e^{2x}" }, "expect": "verified" },
+    { "line": "du = 1\\,dx", "context": { "u": "x" }, "expect": "verified" },
+    { "line": "=\\frac{1}{2} x e^{2 x}-\\int \\frac{1}{2} e^{2 x} d x", "expect": "verified", "source": "recognizer-style spacing" },
+    { "line": "= \\left(\\frac{x}{2}-\\frac{1}{4}\\right) e^{2x} + C", "expect": "verified", "note": "\\left and \\right" },
+    { "line": "u = x,\\ dv = e^{x}\\,dx", "expect": "needs-revision", "reasonCode": "ibp_u_dv_product" },
+    { "line": "du = 2\\,dx", "context": { "u": "x" }, "expect": "needs-revision", "reasonCode": "ibp_du" },
+    { "line": "du = dx,\\ v = 2 e^{2x}", "context": { "u": "x", "dv": "e^{2x}" }, "expect": "needs-revision", "reasonCode": "ibp_v" },
+    { "line": "= \\tfrac12 x e^{2x} + \\int \\tfrac12 e^{2x}\\,dx", "expect": "needs-revision", "reasonCode": "ibp_sign" },
+    { "line": "= x e^{2x} - \\int \\tfrac12 e^{2x}\\,dx", "expect": "needs-revision", "reasonCode": "ibp_assembly" },
+    { "line": "= \\tfrac12 x e^{2x} - \\tfrac12 e^{2x} + C", "expect": "needs-revision", "reasonCode": "ibp_final_antiderivative" },
+    { "line": "= \\tfrac12 x e^{2x} + \\tfrac14 e^{2x} + C", "expect": "needs-revision", "reasonCode": "ibp_final_antiderivative" },
+    { "line": "= \\tfrac12 x e^{2x} - \\tfrac14 e^{2x}", "expect": "needs-revision", "reasonCode": "ibp_missing_constant" },
+    { "line": "= \\Big[\\tfrac12 x e^{2x}\\Big]_0^1 - \\int_0^1 \\tfrac12 e^{2x}\\,dx", "expect": "unsupported", "reasonCode": "unsupported_form", "note": "evaluated bounds inside a step" },
+    { "line": "= \\tfrac12 x e^{2x} - \\int \\tfrac12 e^{2x}\\,dx - \\int x\\,dx", "expect": "unsupported", "reasonCode": "unsupported_form", "note": "two integrals" },
+    { "line": "= \\tfrac12 x e^{2x} - y + C", "expect": "unsupported", "reasonCode": "unsupported_form", "note": "unknown symbol" },
+    { "problem": "\\int_{0}^{1} x e^{x}\\,dx", "line": "= 1", "expect": "verified", "note": "definite: value" },
+    { "problem": "\\int_{0}^{1} x e^{x}\\,dx", "line": "= e", "expect": "needs-revision", "reasonCode": "ibp_final_antiderivative" }
+  ]
+}
