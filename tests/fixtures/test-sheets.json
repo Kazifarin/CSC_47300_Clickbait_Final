@@ -1,0 +1,67 @@
+{
+  "_note": "P3.2 sample answer sheets. `expected` was marked by hand from the rubric in src/lib/scoring/ibp-test.ts (1 point per skill per question), not produced by the code. Pritom: re-mark these yourself before signing off.",
+  "questions": [
+    { "id": "q1", "kind": "ibp", "role": "basic", "latex": "\\int x e^{2x}\\,dx" },
+    { "id": "q2", "kind": "ibp", "role": "two-rounds", "latex": "\\int x^{2}\\sin x\\,dx" },
+    { "id": "q3", "kind": "ibp", "role": "definite", "latex": "\\int_{0}^{1} x e^{x}\\,dx", "definite": { "lower": 0, "upper": 1 } },
+    { "id": "q4", "kind": "which-method", "latex": "\\int x e^{x^{2}}\\,dx", "integrandLatex": "x e^{x^{2}}" }
+  ],
+  "sheets": [
+    {
+      "name": "A: everything right, two rounds written out",
+      "answers": {
+        "q1": ["u = x,\\ dv = e^{2x}\\,dx", "du = dx,\\ v = \\tfrac12 e^{2x}", "= \\tfrac12 x e^{2x} - \\int \\tfrac12 e^{2x}\\,dx", "= \\tfrac12 x e^{2x} - \\tfrac14 e^{2x} + C"],
+        "q2": [
+          "u = x^{2},\\ dv = \\sin x\\,dx",
+          "du = 2x\\,dx,\\ v = -\\cos x",
+          "= -x^{2}\\cos x + \\int 2x\\cos x\\,dx",
+          "u = 2x,\\ dv = \\cos x\\,dx",
+          "du = 2\\,dx,\\ v = \\sin x",
+          "= -x^{2}\\cos x + 2x\\sin x - \\int 2\\sin x\\,dx",
+          "= -x^{2}\\cos x + 2x\\sin x + 2\\cos x + C"
+        ],
+        "q3": ["u = x,\\ dv = e^{x}\\,dx", "du = dx,\\ v = e^{x}", "= x e^{x} - \\int e^{x}\\,dx", "= (x-1)e^{x}", "= 1"],
+        "q4": "u-substitution"
+      },
+      "expected": {
+        "q1": { "choose-method": 1, "choose-u-dv": 1, "find-du-v": 1, "apply-sign": 1, "finish-integral": 1, "constant-or-bounds": 1 },
+        "q2": { "choose-method": 1, "choose-u-dv": 1, "find-du-v": 1, "apply-sign": 1, "finish-integral": 1, "constant-or-bounds": 1 },
+        "q3": { "choose-method": 1, "choose-u-dv": 1, "find-du-v": 1, "apply-sign": 1, "finish-integral": 1, "constant-or-bounds": 1 },
+        "q4": { "choose-method": 1 },
+        "total": 19
+      }
+    },
+    {
+      "name": "B: forgets + C, sign error in round one, wrong definite value, wrong method",
+      "answers": {
+        "q1": ["u = x,\\ dv = e^{2x}\\,dx", "du = dx,\\ v = \\tfrac12 e^{2x}", "= \\tfrac12 x e^{2x} - \\int \\tfrac12 e^{2x}\\,dx", "= \\tfrac12 x e^{2x} - \\tfrac14 e^{2x}"],
+        "q2": ["u = x^{2},\\ dv = \\sin x\\,dx", "du = 2x\\,dx,\\ v = -\\cos x", "= -x^{2}\\cos x - \\int 2x\\cos x\\,dx"],
+        "q3": ["u = x,\\ dv = e^{x}\\,dx", "du = dx,\\ v = e^{x}", "= x e^{x} - \\int e^{x}\\,dx", "= e"],
+        "q4": "integration-by-parts"
+      },
+      "expected": {
+        "q1": { "choose-method": 1, "choose-u-dv": 1, "find-du-v": 1, "apply-sign": 1, "finish-integral": 1, "constant-or-bounds": 0 },
+        "q2": { "choose-method": 1, "choose-u-dv": 1, "find-du-v": 1, "apply-sign": 0, "finish-integral": 0, "constant-or-bounds": 0 },
+        "q3": { "choose-method": 1, "choose-u-dv": 1, "find-du-v": 1, "apply-sign": 1, "finish-integral": 0, "constant-or-bounds": 0 },
+        "q4": { "choose-method": 0 },
+        "total": 12
+      }
+    },
+    {
+      "name": "C: wrong v, blank question, unreadable step then right value, right method",
+      "answers": {
+        "q1": ["u = x,\\ dv = e^{2x}\\,dx", "du = dx,\\ v = 2 e^{2x}", "= 2x e^{2x} - \\int 2 e^{2x}\\,dx"],
+        "q2": [],
+        "q3": ["= \\Big[(x-1)e^{x}\\Big]_0^1", "= 1"],
+        "q4": "u-substitution"
+      },
+      "expected": {
+        "q1": { "choose-method": 1, "choose-u-dv": 1, "find-du-v": 0, "apply-sign": 0, "finish-integral": 0, "constant-or-bounds": 0 },
+        "q2": { "choose-method": 0, "choose-u-dv": 0, "find-du-v": 0, "apply-sign": 0, "finish-integral": 0, "constant-or-bounds": 0 },
+        "q3": { "choose-method": 1, "choose-u-dv": 1, "find-du-v": 1, "apply-sign": 1, "finish-integral": 1, "constant-or-bounds": 1 },
+        "q4": { "choose-method": 1 },
+        "total": 9
+      }
+    }
+  ]
+}
