@@ -1,0 +1,443 @@
+/* Story video (Watch tab). Motion is off under prefers-reduced-motion. */
+
+.player {
+  padding: 0;
+}
+
+.screen {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  min-height: 300px;
+  overflow: hidden;
+  color: #f6f7ef;
+  background:
+    radial-gradient(120% 90% at 20% 10%, #1d4a39 0%, transparent 60%),
+    radial-gradient(90% 80% at 90% 100%, #2b3d1c 0%, transparent 55%),
+    #102820;
+}
+
+/* On a phone a 16:9 box is too short for the poster, and min-height would
+   widen the box through the aspect ratio (page scrolls sideways). Use a
+   fixed height instead. */
+@media (max-width: 640px) {
+  .screen {
+    aspect-ratio: auto;
+    min-height: 0;
+    height: 30rem;
+  }
+}
+
+.stage {
+  position: absolute;
+  inset: 0 0 4.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.4rem 1.5rem 0.25rem;
+}
+
+.chapterChip {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  margin: 0;
+  border-radius: 999px;
+  background: #ffffff1f;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.caption {
+  position: absolute;
+  left: 50%;
+  bottom: 0.75rem;
+  transform: translateX(-50%);
+  width: min(92%, 46rem);
+  margin: 0;
+  border-radius: 0.6rem;
+  background: #050f0bd9;
+  padding: 0.45rem 0.9rem;
+  text-align: center;
+  font-size: clamp(0.85rem, 1.6vw, 1.05rem);
+  line-height: 1.4;
+}
+
+.poster,
+.endCard {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.endCard {
+  background: #102820e6;
+}
+
+.posterKicker {
+  margin: 0;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--lime);
+}
+
+.posterTitle {
+  margin: 0;
+  font-size: clamp(1.6rem, 4vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.posterTagline {
+  margin: 0 0 0.4rem;
+  max-width: 34rem;
+  color: #d6e2d6;
+}
+
+.languages {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.legend {
+  width: 100%;
+  margin-bottom: 0.45rem;
+  font-weight: 600;
+}
+
+.languageButton {
+  min-height: 2.75rem;
+  min-width: 7rem;
+  border: 2px solid #ffffff55;
+  border-radius: 0.7rem;
+  background: #ffffff10;
+  padding: 0 1rem;
+  font-weight: 600;
+  color: inherit;
+}
+
+.languageButton:hover {
+  border-color: var(--lime);
+}
+
+.languageOn {
+  border-color: var(--lime);
+  background: var(--lime);
+  color: var(--forest);
+}
+
+.posterNote {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #c9d6c9;
+}
+
+.startButton,
+.primaryButton,
+.ghostButton {
+  display: inline-flex;
+  min-height: 2.9rem;
+  align-items: center;
+  border-radius: 0.7rem;
+  padding: 0 1.3rem;
+  font-weight: 700;
+}
+
+.startButton,
+.primaryButton {
+  background: var(--lime);
+  color: var(--forest);
+}
+
+.startButton:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ghostButton {
+  border: 2px solid #ffffff66;
+  color: inherit;
+}
+
+.track {
+  position: relative;
+  height: 0.6rem;
+  cursor: pointer;
+  border-radius: 999px;
+  background: var(--line);
+}
+
+.trackFill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--primary);
+  transition: width 0.25s linear;
+}
+
+.trackMark {
+  position: absolute;
+  top: -0.15rem;
+  width: 2px;
+  height: 0.9rem;
+  background: var(--surface);
+}
+
+.control,
+.toggle {
+  min-height: 2.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: #fff;
+  padding: 0 0.8rem;
+}
+
+.control:disabled,
+.toggle:disabled {
+  opacity: 0.4;
+}
+
+.controlMain {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+  font-weight: 600;
+}
+
+.toggleOn {
+  border-color: var(--primary);
+  background: var(--verified-bg);
+  color: var(--verified);
+  font-weight: 600;
+}
+
+/* ---------- Stage pieces ---------- */
+
+.scene {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.label {
+  border-radius: 999px;
+  background: var(--lime);
+  padding: 0.2rem 0.8rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--forest);
+}
+
+.parchment {
+  max-width: 100%;
+  overflow-x: auto;
+  border-radius: 1rem;
+  background: #fffdf4;
+  padding: 1.1rem 1.6rem;
+  font-size: clamp(1.1rem, 2.6vw, 1.9rem);
+  color: #1b2a22;
+  box-shadow: 0 14px 40px #00000059;
+}
+
+.glow {
+  box-shadow: 0 0 0 4px #d9ef9b, 0 0 42px 6px #d9ef9b99;
+}
+
+.parchment :global(.minus) {
+  display: inline-block;
+  color: #dc2626;
+  font-weight: 700;
+}
+
+.checkBadge {
+  display: inline-flex;
+  width: 3rem;
+  height: 3rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: #22c55e;
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #fff;
+}
+
+.bigTitle {
+  margin: 0;
+  font-size: clamp(1.5rem, 4vw, 2.6rem);
+  font-weight: 800;
+  text-align: center;
+}
+
+.cast {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(1rem, 5vw, 4rem);
+}
+
+.critter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  transition: opacity 0.4s, transform 0.4s;
+}
+
+.dim {
+  opacity: 0.3;
+  transform: scale(0.9);
+}
+
+.card {
+  border-radius: 0.6rem;
+  background: #fffdf4;
+  padding: 0.3rem 0.7rem;
+  font-size: clamp(1rem, 2vw, 1.4rem);
+  color: #1b2a22;
+}
+
+.machineRow {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.5rem, 3vw, 2rem);
+}
+
+.machine {
+  position: relative;
+  display: flex;
+  width: clamp(7rem, 18vw, 11rem);
+  aspect-ratio: 1.2;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid #d9ef9b;
+  border-radius: 1rem;
+  background: #1e3a2d;
+  font-size: clamp(1rem, 2.4vw, 1.6rem);
+  font-weight: 700;
+}
+
+.arrow {
+  font-size: 1.8rem;
+  color: var(--lime);
+}
+
+.recapGrid {
+  display: grid;
+  width: min(100%, 44rem);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+.recapCard {
+  border-radius: 0.8rem;
+  background: #ffffff14;
+  padding: 0.7rem 0.9rem;
+  font-size: clamp(0.8rem, 1.5vw, 1rem);
+}
+
+.recapNum {
+  display: inline-flex;
+  width: 1.6rem;
+  height: 1.6rem;
+  align-items: center;
+  justify-content: center;
+  margin-right: 0.4rem;
+  border-radius: 999px;
+  background: var(--lime);
+  font-weight: 800;
+  color: var(--forest);
+}
+
+.heapSvg {
+  width: 100%;
+  height: 100%;
+}
+
+.token {
+  transition: transform 0.75s cubic-bezier(0.3, 0.7, 0.2, 1), opacity 0.5s;
+}
+
+.formula {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+}
+
+/* ---------- Motion (on unless the student asked for less) ---------- */
+
+@keyframes enter {
+  from { opacity: 0; transform: translateY(14px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes shake {
+  0%, 100% { transform: rotate(0); }
+  20% { transform: rotate(-7deg); }
+  40% { transform: rotate(6deg); }
+  60% { transform: rotate(-4deg); }
+  80% { transform: rotate(3deg); }
+}
+@keyframes spin {
+  to { transform: rotate(1turn); }
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.5); }
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-60px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes popOut {
+  0% { opacity: 0; transform: scale(0.4); }
+  70% { opacity: 1; transform: scale(1.12); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 0 4px #d9ef9b, 0 0 28px 4px #d9ef9b66; }
+  50% { box-shadow: 0 0 0 6px #d9ef9b, 0 0 52px 10px #d9ef9baa; }
+}
+
+.scene { animation: enter 0.6s cubic-bezier(0.2, 0.7, 0.25, 1) both; }
+.bob { animation: bob 2.6s ease-in-out infinite; }
+.shake { animation: shake 1.4s ease-in-out 0.4s 2; transform-origin: 50% 0; }
+.spin { animation: spin 3s linear infinite; }
+.slideIn { animation: slideIn 0.8s 0.2s both; }
+.popOut { animation: popOut 0.7s 1.2s both; }
+.rise { animation: rise 0.6s both; }
+.glow { animation: glowPulse 2.2s ease-in-out infinite; }
+.parchment :global(.minus) { animation: pulse 1.1s ease-in-out infinite; }
+
+.still *,
+.still {
+  animation: none !important;
+  transition: none !important;
+}
