@@ -1,0 +1,14 @@
+CSCI 2300: Algorithms and Data Structures (Sample Course)
+Invented syllabus for the Course Cram demo. Not a real course.
+
+Unit 1: Sorting (weeks 1 to 4)
+Merge sort and its O(n log n) analysis. Quicksort and pivot choice. Heapsort: arrays as binary heaps, sift-down, building a max-heap, and sorting in place.
+
+Unit 2: Data structures (weeks 5 to 9)
+Hash tables, binary search trees and balanced trees, priority queues built on heaps.
+
+Unit 3: Graphs (weeks 10 to 15)
+Breadth-first and depth-first search, shortest paths with Dijkstra's algorithm, minimum spanning trees.
+
+Exams
+Midterm: Units 1 and 2, 30%. Final: cumulative, 40%. Programming assignments in Python: 30%. The built-in sorted() and the heapq module are not allowed in the sorting assignments.
