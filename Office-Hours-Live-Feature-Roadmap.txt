@@ -1,0 +1,103 @@
+OFFICE HOURS LIVE | FEATURE ROADMAP
+===================================
+
+PURPOSE
+Help CUNY and other introductory STEM learners get specific help
+between real office hours. Make it possible to explain a line of
+reasoning in English or Bengali, correct it, and test understanding
+on a new problem rather than just copying an answer. Math first;
+programming and physics next. This is a roadmap, not a shipped list.
+
+P0 | SHIP FIRST
+---------------
+1. Numbered algebra scratchpad. One equation per row. Checking is
+   explicit; revising an earlier step clears any stale later verdicts.
+   Why: Shows the student's process, not just the final answer.
+   Done when: A new learner can submit, edit and recheck without help.
+
+2. First-error feedback. Point to the first unsupported or wrong row
+   with distinct labels; explain a verified misconception, then show
+   only the corrected step. Accept a valid alternate method.
+   Why: Students find the point where they got lost.
+   Done when: An incomplete distribution error is flagged, dividing
+   both sides first is accepted, and unsupported syntax isn't guessed.
+
+3. Generate a problem / Practice this mistake. Pick skill and difficulty,
+   build a new equation with a verified solution, then hide hints until
+   the student's first independent check.
+   Why: Gives each student another attempt at the skill they missed.
+   Done when: The next equation is fresh, solvable, and skill-matched.
+
+4. English / Bengali written feedback. Translate vetted hints and
+   controls, not equations. Keep the same rows and checked result.
+   Why: A student can explain the math in their preferred language.
+   Done when: A fluent speaker confirms two hints retain their meaning
+   and switching does not reset the workspace.
+
+P1 | ADD AFTER THE CORE LOOP IS RELIABLE
+----------------------------------------
+5. Live voice with captions. Connect on click, allow mute and interrupt,
+   and use the same checked row as text. Fall back to independent written
+   feedback if the provider drops. Do not store event audio.
+   Why: Asking a question aloud is closer to office hours.
+   Ship gate: Real mic English -> Bengali -> English, interrupted
+   response, and text-only finish after disconnect.
+
+6. Bring your own homework problem. Paste one equation; show the
+   extracted text and have the student confirm signs and notation.
+   Start from their attempt instead of giving a full problem-set key.
+   Why: Makes the tool useful for tonight's homework.
+   Ship gate: Reject unsupported work clearly and keep uploads out of
+   scope until single-problem confirmation is dependable.
+
+7. Hint ladder and teach-back. Start with a question, then a targeted
+   rule, then one corrected step on request. Ask 'Why did that work?'
+   before the independent retry.
+   Why: Students can reason through a mistake before seeing a fix.
+   Ship gate: No final answer in early hints on the fixture set.
+
+8. Session recap and human handoff. Show the flagged and revised rows,
+   the rule practiced, and one editable question to take to a tutor.
+   Let the student copy it; don't send it automatically.
+   Why: Makes real office hours more productive and gives students
+   something useful even when the AI can't verify a step.
+   Ship gate: The summary is faithful to their actual work.
+
+P2 | NEXT SUBJECTS AND DEPTH
+----------------------------
+9. Programming paired debugging. Start with one language and one
+   failing test: ask the student to predict the output, run an
+   actual isolated test, inspect the mismatch, revise, and try a new
+   edge case. Example: score > 60 vs. score >= 60.
+   Why: Builds debugging skill instead of delivering a solution.
+   Ship gate: Output comes from real execution, with isolation,
+   time and resource limits, not a model's guess.
+
+10. Physics diagram coach. Start with one block-on-an-incline scenario.
+    Let students place and label gravity, normal force, and friction
+    if applicable. Validate force presence and direction with rules
+    for that scenario before the tutor explains the feedback.
+    Why: Misunderstanding a force shows up earlier in a diagram than
+    in the final numerical answer.
+    Ship gate: No guesses about unsupported diagrams or scenarios.
+
+11. Skill review. With consent, keep solved attempts or print/export a
+    session recap. Offer a new practice problem later for recurrent
+    errors. Start with local session state rather than accounts.
+    Why: Gives students a reason to revisit a weak skill.
+    Ship gate: Show what is stored, how to delete it, and no fake mastery
+    score. Track performance on independent attempts, not time in chat.
+
+12. Problem-set photo or PDF import. Extract candidate questions, let
+    the student choose one and verify minus signs and notation. Prefer
+    text PDFs before OCR, and don't retain the original by default.
+    Why: Removes retyping once the lesson flow is solid.
+    Ship gate: A low-confidence extraction never silently starts a
+    different problem, and raw student uploads aren't in demo data.
+
+WHAT NOT TO BUILD FOR THE FIRST DEMO
+------------------------------------
+Accounts, analytics dashboards, leaderboards, avatars, OCR, LMS
+integrations, unrestricted code execution, or support for every STEM
+topic. A reliable algebra demo with one independent retry is a better
+showcase than three shallow subject demos.

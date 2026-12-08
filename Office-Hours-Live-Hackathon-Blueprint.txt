@@ -1,0 +1,280 @@
+OFFICE HOURS LIVE
+Hackathon project and website design blueprint
+CUNY AI Innovation Challenge | AI Software Innovation track
+================================================================
+
+01. THE PROJECT
+
+One-line pitch:
+Office Hours Live gives students a shared scratchpad and a live,
+multilingual AI tutor that checks their work, points to the exact
+step where they got stuck, and helps them try again.
+
+Who it serves:
+CUNY students working through introductory STEM problems who need
+a second explanation between class and office hours. A student
+can talk through the same problem in Bengali or English without
+starting over or changing the notation.
+
+Why this is the strongest version:
+A generic voice chatbot can sound helpful even when it is wrong.
+Here, a math checker produces the verdict before the tutor explains
+it. The judge can see the original step, the student's revision,
+and the independent check. Language switching makes that same
+interaction more accessible rather than creating a separate demo.
+Past challenge projects such as EduAgents and TrashAI had a clear
+input-to-result transformation; make ours just as easy to see.
+
+The long-term product:
+Programming: predict and trace a failing test.
+Physics: work through a force diagram or a units check.
+Math: check transformations and locate the first invalid step.
+For judging, label only implemented, tested subjects as available.
+
+02. SCOPE: WHAT WE ACTUALLY BUILD
+
+REQUIRED
+[ ] One seeded College Algebra exercise on linear equations.
+[ ] Generate a new equation on demand and offer targeted practice
+    after a confirmed mistake. Verify solvability before display.
+[ ] Shared scratchpad with independently checked, editable steps.
+[ ] Live two-way voice and captions; typed interaction as fallback.
+[ ] Explicit English / Bengali reply-language control.
+[ ] Switch language without losing the problem or submitted work.
+[ ] A short recap: first mistake, corrected step, and next practice.
+[ ] Main flow usable from a fresh browser tab without creating an account.
+
+IF THE CORE DEMO IS STABLE
+[ ] Paste one homework problem and confirm the equation before checking it.
+[ ] One programming exercise backed by actual test execution, only
+    if execution works reliably. No fabricated test results.
+
+CUT FOR THIS WEEKEND
+Handwriting OCR, screen share, course uploads, accounts, dashboards,
+leaderboards, animated avatars, speech/accent scoring, and broad
+physics support. Don't spend time connecting a database.
+
+03. VISUAL DIRECTION: A QUIET SCIENCE NOTEBOOK
+
+The workspace is the hero. Make it feel like opening a clean
+notebook with a tutor beside you, not entering a chat dashboard.
+
+Palette
+  Page / warm paper:      #F7F6F2
+  Workspace surface:     #FFFFFF
+  Main text:             #18252B
+  Muted text:            #52636A
+  Lines and borders:     #DFE6E3
+  Primary / deep teal:   #0B625A (white button text)
+  Verified:              #146B50 on #E8F5EE
+  Needs revision:        #8A5420 on #FFF3DC
+  Optional dark header:  #16292C, white text
+
+Typography
+  Interface: Inter or system sans; Bengali fallback: Noto Sans Bengali.
+  Equation input: system monospace, 16 px minimum.
+  Page title: 40 px desktop / 30 px mobile. Body: 16 px, line height
+  1.5 or more. Use natural line-height for Bengali captions.
+  Use 8 / 12 / 16 / 24 / 32 px spacing and 12–16 px corner radii.
+
+Interaction and accessibility
+  Use icons AND labels: "Verified", "Needs revision", "Not checked".
+  Keep visible keyboard focus and at least 44 px touch targets.
+  Mirror spoken hints in captions. Don't rely on audio or color alone.
+  Announce check results politely to screen readers; don't announce
+  every caption fragment. Respect reduced motion. Keep animation to
+  a short highlight on the checked row and a subtle mic level indicator.
+  Keep language names in their own script: English | বাংলা.
+
+04. WEBSITE LAYOUT AND COPY
+
+SCREEN 1: ENTRY
+  Slim header: Office Hours Live wordmark | How it works.
+  Hero: "Talk through the step you're stuck on."
+  Subhead: "Write your work as you go. Get a hint in English or Bengali."
+  Main button: "Try a sample problem"
+  Secondary actions: "Generate a problem" and "Use text instead".
+  If homework input is available, add "Paste a problem".
+  Right side: a static preview of one equation, highlighted line, and
+  short tutor caption. No signup gate. No carousel. Avoid fake metrics.
+  Below: one sentence on the broader STEM vision, if needed.
+
+SCREEN 2: LIVE WORKSPACE (primary judging screen)
+  Desktop: max width 1320 px; 24 px margins and column gap. Tutor
+  panel ~35%, scratchpad ~65%. Let the scratchpad use the wider column.
+
+  +----------------------------------------------------------------+
+  | Office Hours Live      College Algebra · Linear equations       |
+  |                        Tutor replies: [English] [বাংলা] [End]    |
+  +-------------------------+--------------------------------------+
+  | TUTOR                   | PROBLEM                              |
+  | Connected · Mic muted   | Solve 3(x - 2) = 12 for x.            |
+  |                         |                                      |
+  | Captions                | YOUR WORK                            |
+  | You: "I distributed."   | 01  3(x - 2) = 12     Given          |
+  | Tutor: "What else does  | 02  3x - 2 = 12        Needs revision |
+  | the three multiply?"    |     [Edit step]                      |
+  |                         | 03  [Type the next equation...]      |
+  | [Unmute] [Use text]     |     [Check step]    Enter to check   |
+  +-------------------------+--------------------------------------+
+
+  Tutor panel: show one mic control with an explicit status
+  (Connecting, Listening, Speaking, Muted, Reconnecting, or Text mode).
+  Transcript has separate labels for tutor/student, not color only.
+  Keep the newest caption visible without yanking the user's scroll
+  if they're reading an earlier turn.
+
+  Scratchpad: one equation per row. Enter or "Check step" submits
+  that row; editing a checked row marks it and dependent rows stale
+  until rechecked. The app never grades unfinished typing. Preserve
+  drafts on failed requests and tell the tutor when a row changes.
+  Keep one main action visible. The hint points to the row, not
+  to a toast that disappears.
+
+  Mobile: problem first, scratchpad second, captions in a collapsible
+  panel. Keep mic and language controls reachable without covering
+  the active input, even with the keyboard open. Text mode must
+  still show the transcript and all math feedback.
+
+SCREEN 3: SESSION RECAP
+  Heading: "Here's what changed."
+  Side by side on desktop, stacked on mobile:
+    First attempt: 3x - 2 = 12
+    Corrected:     3x - 6 = 12
+  Explanation: "Distribute the 3 to both terms inside the parentheses."
+  Next action: "Practice this mistake." Generate a related equation
+  and let the student try it without hints before checking their work.
+  Secondary: "Start over."
+  Report what happened in the session; don't invent a learning score.
+
+05. HOW IT WORKS
+
+1. Start with a sample, a confirmed pasted equation, or a generated one.
+   For generated practice, choose a supported skill and difficulty.
+   Construct the equation from a known solution and verify it with
+   the same checker. Keep the solution hidden from the learner.
+   Example after a distribution error: -2(x + 3) = 8.
+2. Student submits a row. A restricted parser understands numbers,
+   x, equals, parentheses, and supported arithmetic with implicit
+   multiplication where tested. Never evaluate arbitrary input as code.
+3. Normalize both sides into exact rational linear coefficients.
+   Use the exact solution set as the transition check, including
+   all-values/no-solution cases if implemented and tested. Otherwise
+   mark those cases unsupported. Don't compare only the displayed
+   expression or the final answer. Reject unsupported operations such
+   as variable denominators and non-linear terms with a useful message.
+4. Send the voice tutor a structured result: prior and current lines,
+   row number and revision, verdict, and a vetted hint when available.
+   The checker owns the verdict. If a step changes the solution but
+   its specific mistake isn't known, say what differs and ask the
+   student to explain it; don't invent a misconception.
+5. The tutor gives one short, targeted follow-up in the chosen
+   language. It doesn't reveal the solution unless explicitly in a
+   separate review flow. Use an explicit check button as a reliable cue.
+6. If the student switches language, keep the scratchpad state and
+   pass the current problem and latest checked row to the tutor.
+   Try an explicit language cue; if it isn't reliable, reconnect
+   with the selected language and a short context summary. Don't
+   claim frictionless switching unless you've tested it.
+7. If the mic or provider drops, keep the workspace usable and show
+   "Voice unavailable. Continue in text." The local checker still works.
+
+Reuse plan:
+  If permitted, keep Master Leeter's Gemini Live audio, captions,
+  and context transport; replace the interview prompt and coding
+  workspace with a fresh tutoring flow. Keep the checker out of the
+  microphone-to-model path. The submitted step, not the audio stream,
+  triggers the check. Don't carry over auth, grading, or Judge0.
+  If reuse isn't permitted, start a clean project and implement the
+  same small flow from scratch. Confirm the rules and disclose any
+  allowed reused pieces. Don't publish existing rights-reserved code
+  as open source without establishing what you can share.
+
+Privacy:
+  Use invented problems and volunteer test sessions only. Don't use
+  real student work, names, or recordings in the pitch. Explain mic
+  use and provider processing. Don't store audio in the app.
+
+06. TEAM PLAN AND STOP RULES
+
+First 30–45 minutes: confirm prompt fit, submission format, deadline,
+repo/license rules, pre-existing code policy, and team roles. Draft
+the demo sequence and rough layout before making extra screens.
+
+Then split work:
+  A. Workspace and visual design: scratchpad, browser flows, mobile.
+  B. Checker: restricted parser and answer-key fixtures.
+  C. Voice and language: two-way audio, captions, fallback, real mic.
+  D. If four people: test cases, demo, integration and submission.
+     With three people, C handles the recording and A/B pair on tests.
+
+First integration checkpoint: equation -> checked row -> text hint.
+Second checkpoint: same path with real voice in English.
+Third checkpoint: repeat it in Bengali; switch languages mid-session.
+Freeze features once those checkpoints pass. Reserve the last 90
+minutes before the actual submission deadline for tests, recording,
+upload, and opening the final links in a fresh browser.
+
+If Bengali voice isn't dependable, keep tested Bengali text/captions
+and say which voice experience works. If live voice fails on-site,
+show the working text flow and a clearly labeled recording of an
+earlier successful voice run, if you have one. Never present
+pre-recorded audio as a live response.
+
+07. TESTS AND JUDGE DEMO
+
+Minimum test set (target: 20 labeled examples before measuring):
+  - Correct distribution and correct alternative (divide both sides
+    by 3 first: x - 2 = 4).
+  - Incomplete distribution (3x - 2 = 12) and sign errors.
+  - Fractional coefficients, equivalent forms, invalid syntax,
+    unsupported expressions, and edits to a previously checked row.
+  - English -> Bengali -> English on the same problem, with the same
+    scratchpad and no stale verdict after an edit.
+  - Generated problems have a verified solution, match the chosen
+    skill, and give no hints before the independent attempt.
+  - Mic blocked and provider disconnected; text still works.
+  - On supported cases, compare checker-backed tutoring with a
+    plain LLM using the same starting equation and steps. Report raw
+    counts: first wrong step found, valid steps falsely rejected,
+    answers given away, and cases the app couldn't handle.
+  - Ask a fluent Bengali speaker if the hint kept the math meaning
+    and sounded natural. Distinguish this from a learning study.
+
+Judge demo (adapt to the format announced at kickoff):
+  0:00–0:30   Explain the gap: a final answer can't show where
+              someone lost the thread. Use one real tutoring insight
+              from your experience, with no identifying details.
+  0:30–2:10   Open the app. Enter 3x - 2 = 12, ask about the step,
+              get a hint, correct it, and see the checked row change.
+  2:10–2:50   Switch to Bengali on the same exercise. Show the
+              existing work and a fresh hint; show a valid alternate
+              route if it fits. Make both visible through captions.
+  2:50–3:40   Explain: checker decides, the tutor explains. Show one
+              evaluation result and one input the system declines.
+  3:40–4:30   Generate a related equation and let the student try
+              it independently. Name programming and physics as next.
+  Keep remaining time as a buffer. If only 90 seconds, show the
+  mistake, the correction, and the language switch.
+
+Opening line:
+"A student can get the wrong answer for a dozen reasons. We built
+a tutor that finds the first wrong step and helps them correct it
+in the language they think in."
+
+Submission checklist:
+[ ] Demo loads from a fresh browser; backup video plays with captions.
+[ ] Links open using the audience permissions requested by organizers.
+[ ] README states setup, scope, evaluation results, reused components,
+    limitations, and team contributions.
+[ ] Recheck official deadline, format, and repository requirements.
+
+References
+Spring CUNY winners and examples:
+https://challenge.aitechhub.tech/web/previous_winners/index.php?challenge_id=6
+Current challenge and tracks:
+https://challenge.aitechhub.tech/web/generic/
+Master Leeter:
+https://github.com/ATMmonitor667/Master_Leeter
+Google Live API language support (verify with your own voice setup):
+https://aistudio.google.com/docs/live-api/capabilities#supported-languages

@@ -1,0 +1,35 @@
+{
+  "id": "calc2",
+  "name": "Calculus II (sample course)",
+  "subject": "calculus",
+  "units": [
+    {
+      "id": "integration-techniques",
+      "name": "Integration Techniques",
+      "topics": [
+        { "id": "integration-by-parts", "name": "Integration by parts", "built": true },
+        { "id": "trig-integrals", "name": "Trigonometric integrals", "built": false },
+        { "id": "trig-substitution", "name": "Trigonometric substitution", "built": false },
+        { "id": "partial-fractions", "name": "Partial fractions", "built": false }
+      ]
+    },
+    {
+      "id": "applications-of-integration",
+      "name": "Applications of Integration",
+      "topics": [
+        { "id": "area-between-curves", "name": "Areas between curves", "built": false },
+        { "id": "volumes", "name": "Volumes of revolution", "built": false },
+        { "id": "arc-length", "name": "Arc length", "built": false }
+      ]
+    },
+    {
+      "id": "sequences-and-series",
+      "name": "Sequences and Series",
+      "topics": [
+        { "id": "sequences", "name": "Sequences", "built": false },
+        { "id": "convergence-tests", "name": "Series convergence tests", "built": false },
+        { "id": "power-series", "name": "Power and Taylor series", "built": false }
+      ]
+    }
+  ]
+}

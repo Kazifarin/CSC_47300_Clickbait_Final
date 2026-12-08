@@ -1,0 +1,184 @@
+OFFICE HOURS LIVE | ARCHITECTURE & IMPLEMENTATION
+================================================
+Build plan, not a claim that these features already exist.
+
+1. WHY WE'RE BUILDING IT
+-----------------------
+Office Hours Live gives students a place to talk through the exact
+step that went wrong, then try a similar problem on their own.
+
+First audience: CUNY students learning introductory STEM who get
+stuck between classes or cannot always make office hours. Start with
+algebra and support English and Bengali so learners can discuss the
+same work in whichever language helps them explain their reasoning.
+Programming and physics are planned extensions, not demo features.
+
+An answer key can tell a student that the final answer is wrong. It
+rarely tells them which line first changed the problem or how to fix
+it. Our job is to make that missing feedback visible while the student
+still remembers their reasoning. We complement human tutoring; we
+do not replace it or claim to prove learning with one session.
+
+2. THE SMALLEST USEFUL PRODUCT
+-----------------------------
+Sample or generated problem -> numbered scratchpad -> Check my work
+-> locate and explain first invalid step -> revise -> fresh practice
+with hints off on the first attempt -> recap.
+
+First release: typed, one-variable linear equations with a unique
+solution; one shared workspace; a few misconception-specific written
+explanations in English and Bengali; generated practice on demand and
+after a mistake. Start from a sample with one click. 'Paste a problem'
+is next if the demo is stable: accept one typed equation, show it back
+verbatim for confirmation, and reject unsupported input clearly.
+Voice is an enhancement, never required to check a step.
+
+3. SYSTEM SHAPE
+---------------
+One TypeScript app (Next.js/React is a reasonable fit), one repo, one
+deploy. For the MVP the browser owns the worksheet and runs a pure
+math checker and generator. Optional server routes add AI explanation
+or a short-lived voice credential. Never put a long-lived provider
+key in browser code. No database, login, queue, or second API service
+for the first version. Do not copy the Master Leeter repository; if
+reuse is allowed, adapt only the separable voice pieces and disclose
+them. Otherwise implement the same pattern from scratch.
+
+Browser: Problem card + numbered scratchpad + tutor/captions panel
+   -> Algebra engine: parse, normalize, check, generate
+   -> Verified result: shown inline regardless of network status
+   -> Optional tutor: explain the verified result in selected language
+
+Proposed folders (create modules only as needed):
+  app/                     entry and tutoring workspace
+  components/workspace/    problem, rows, inline feedback, recap
+  lib/session/             reducer and selectors; no model calls
+  lib/algebra/              parser, rational math, checker, generator
+  lib/tutor/                vetted hints, message types, voice adapter
+  app/api/tutor/explain/    optional server-side text explanation
+  app/api/voice/token/      optional server-side voice credential
+  tests/fixtures/           authored valid, invalid, unsupported cases
+
+4. IMPLEMENTATION
+-----------------
+A. Workspace and state
+   Keep one session reducer. Store problem ID, original equation,
+   selected language, phase (guided or independent), and rows with
+   stable IDs, draft text, and revision numbers. A check result records
+   problem ID, row ID and revision. Editing a checked row clears that
+   row's verdict and the verdicts downstream. Changing language only
+   changes presentation; it never clears the work. Starting a new
+   problem resets rows but keeps the latest skill to practice.
+   Enter adds a row. Check my work checks submitted rows in order and
+   stops at the first invalid, incomplete, or uncheckable row, so it
+   does not guess about later work. Never grade while someone is
+   typing. Show feedback right below the relevant row, not in a toast.
+
+B. Algebra engine (the correctness boundary)
+   Parse a small supported grammar: numbers, x, +, -, *, /, parentheses,
+   equals, and tested implicit multiplication such as 3(x-2). Require
+   exactly one equals sign. Use exact rationals, bounded input size
+   and nesting; never evaluate text as code. Normalize both sides as
+   ax + b. Allow multiplication only when one side is constant and
+   division only by a nonzero constant. Reject nonlinear expressions,
+   variable divisors, identities and contradictions as unsupported
+   in v1. Separate incomplete/syntax issues from mathematical errors.
+   For supported rows compare exact solution sets with the preceding
+   valid row. This accepts alternate routes; it proves equivalence
+   within the supported domain, not how a student derived the line.
+   Example:
+      Original      3(x - 2) = 12
+      Needs fix     3x - 2 = 12
+      Valid fix     3x - 6 = 12
+      Valid alternate from original     x - 2 = 4
+   Use known patterns for specific diagnosis. If the checker knows
+   the solution changed but not why, say that and ask the student
+   what operation they performed. Never invent a reason.
+
+C. Tutor feedback and language
+   Checker output: { problemId, rowId, revision, verdict, reasonCode,
+   priorLine, submittedLine, suggestedStep? }. Vetted text is the
+   default and settles the visible verdict. Separate Hint only from
+   Explain the fix. The latter can show one corrected step, not the
+   remaining solution. If optional AI is on, give it only the scoped
+   result and current language. It paraphrases or asks one follow-up;
+   it cannot mark a row valid. Treat student input as data. Discard
+   responses if the problem, row revision, or language has changed.
+   Keep equation notation unchanged in translation. For independent
+   practice, pause coaching until the student checks an attempt.
+
+D. Problem generation (not just rewording)
+   Generate from templates keyed by skill and difficulty. For a
+   distribution example, pick a nonzero multiplier a, offset b, and
+   hidden integer solution s; construct a(x + b) = a(s + b). Bound
+   coefficients, avoid trivial or recent duplicates, and run the
+   same checker on the starting equation to verify s. Start with a
+   small template library and seeded randomness for repeatable tests.
+   Guided recap -> Practice this mistake picks the most recent
+   confirmed misconception; unknown mistakes get a general practice
+   problem instead. Non-AI generation still works offline once the
+   workspace loads. An optional AI wrapper can choose a skill or
+   write context, but it must not change the verified numbers.
+   Don't include the answer in tutor prompts for independent practice.
+   Example follow-up after a distribution error: -2(x + 3) = 8.
+
+E. Optional live voice
+   Follow Master Leeter's newer pattern: browser audio goes directly
+   to the provider using a short-lived server-issued credential;
+   the checker stays off the voice transport path. Add Mic, Mute,
+   English/Bengali, captions, and clear Connecting/Retry/Text states.
+   Push checked context only, not drafts or every keystroke. If a
+   language switch needs a fresh connection, restore checked context
+   from the worksheet and keep the transcript visible. If mic access,
+   credentials or connection fail, switch to real written feedback,
+   not a text box that requires the dead voice connection.
+   For a public voice demo, rate-limit credential issuance and cap
+   session use; leave public voice disabled if those controls aren't
+   ready. No stored audio by default. Tell users audio goes to the
+   provider and don't use real student work in the demo.
+
+5. DESIGN THAT SUPPORTS THE DEMO
+--------------------------------
+Quiet notebook, not a chatbot homepage: warm paper, white worksheet,
+deep teal actions, amber revision cards. Desktop: tutor/captions left
+(~35%), problem and steps right (~65%). Mobile: problem and steps
+first, conversation collapsible. Use text labels alongside colors,
+44px controls, visible focus, and readable Bengali captions.
+The primary button is Check my work. The recap shows Before -> After
+-> Try one on your own. Avoid decorative motion in the workspace.
+
+6. BUILD ORDER AND DEFINITION OF DONE
+------------------------------------
+1) Checker fixtures + seeded worksheet. Finish one working loop with
+   no credentials. One person owns math; another owns the workspace.
+2) Add revised-step guidance, generated practice and written language
+   switch. A third teammate can own tutoring copy, fixtures and demo.
+3) Only after steps 1 and 2 pass, do voice; an optional fourth teammate
+   can own voice and integration. Freeze features before recording.
+
+Test before shipping:
+  - Distribution and sign errors; alternate valid methods; fractions;
+    blank, malformed and unsupported input; edits invalidate stale work.
+  - Generated equations always have their verified answer, vary within
+    bounds, and don't leak answers before a first attempt.
+  - Switch English -> Bengali -> English without losing rows. If voice
+    is enabled, test interruption, mic denied and dropped connection.
+  - Run from a fresh browser. Demo: inject one wrong line, fix it,
+    accept an alternate path, then try generated practice.
+  - Start with 20 labeled fixture cases. Report first-error accuracy,
+    false rejections of valid alternatives, and hint leakage. If
+    comparing against a plain chatbot, use the same cases and report
+    raw counts. A single correct retry is a useful signal, not proof
+    that the student learned long-term.
+
+7. HOW THIS SCALES
+------------------
+Add a subject module only when a second workflow is actually ready.
+The shared shell owns language, transcript, and session state; the
+subject owns its input renderer, check rules and practice generator.
+Programming can swap rows for a code editor plus a real test result.
+Physics can swap them for a constrained diagram and force checks.
+Share the feedback shape, not a fake universal checker. Add persistence
+only when resume/history is useful, and then define consent and
+deletion first. Broader model APIs and services can stay behind small
+adapters until traffic or real product requirements justify them.

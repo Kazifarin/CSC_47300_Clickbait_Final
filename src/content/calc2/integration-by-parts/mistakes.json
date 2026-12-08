@@ -1,0 +1,12 @@
+{
+  "topicId": "integration-by-parts",
+  "mistakes": [
+    { "reasonCode": "ibp_u_dv_product", "skillId": "choose-u-dv" },
+    { "reasonCode": "ibp_du", "skillId": "find-du-v" },
+    { "reasonCode": "ibp_v", "skillId": "find-du-v" },
+    { "reasonCode": "ibp_sign", "skillId": "apply-sign" },
+    { "reasonCode": "ibp_assembly", "skillId": "apply-sign" },
+    { "reasonCode": "ibp_final_antiderivative", "skillId": "finish-integral" },
+    { "reasonCode": "ibp_missing_constant", "skillId": "constant-or-bounds" }
+  ]
+}

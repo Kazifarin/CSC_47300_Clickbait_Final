@@ -1,0 +1,50 @@
+{
+  "name": "course-cram",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "eval:classifier": "node scripts/eval-classifier.mjs",
+    "eval:report": "vitest run --config vitest.eval.config.ts",
+    "predev": "node scripts/copy-mathlive-assets.mjs",
+    "prebuild": "node scripts/copy-mathlive-assets.mjs",
+    "release:check": "node scripts/release-check.mjs"
+  },
+  "dependencies": {
+    "@cortex-js/compute-engine": "^0.173.0",
+    "@google/genai": "^3.7.0",
+    "geist": "^1.9.2",
+    "idb-keyval": "^6.3.0",
+    "katex": "^0.19.1",
+    "mathlive": "^0.111.4",
+    "motion": "^15.0.1",
+    "next": "16.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "unpdf": "^2.2.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/katex": "^0.16.8",
+    "@types/node": "^22.20.7",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.0",
+    "fake-indexeddb": "^6.2.9",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5",
+    "vitest": "^5.1.2"
+  },
+  "description": "Course Cram: turn your class materials into a checked study path (Watch, Practice, Test).",
+  "engines": {
+    "node": ">=20.9.0"
+  }
+}
