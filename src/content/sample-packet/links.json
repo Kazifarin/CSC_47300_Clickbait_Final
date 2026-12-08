@@ -1,0 +1,16 @@
+{
+  "_note": "F0.1 links for the sample courses. Firdosi: open both once and confirm before the event; swap the paywalled link if it starts reading.",
+  "calc2": [
+    {
+      "url": "https://openstax.org/books/calculus-volume-2/pages/3-1-integration-by-parts",
+      "label": "OpenStax Calculus Volume 2, 3.1 Integration by Parts",
+      "note": "Openly licensed (CC BY-NC-SA)."
+    },
+    {
+      "url": "https://www.sciencedirect.com/topics/mathematics/integration-by-parts",
+      "label": "A publisher's topic page",
+      "note": "Expected to be partly read or blocked: used to show an honest \"couldn't read\"."
+    }
+  ],
+  "dsa": []
+}

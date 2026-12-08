@@ -1,0 +1,28 @@
+Lecture notes: Integration by parts
+MATH 2020 sample course. Invented notes for the Course Cram demo.
+
+Where the formula comes from
+The product rule says the derivative of u v is u' v + u v'. Integrating both sides and rearranging gives the integration by parts formula: the integral of u dv equals u v minus the integral of v du.
+Integration by parts trades one integral for another. It helps when the new integral, the integral of v du, is easier than the one we started with.
+
+Choosing u and dv
+Choose u to be a factor that gets simpler when you differentiate it, and let dv be everything else, including dx.
+A common rule of thumb is LIATE: logarithms, inverse trig, algebraic, trig, exponential. Pick u from whichever type comes first in the list.
+For the integral of ln x dx, there is only one factor, so take u = ln x and dv = dx.
+=== PAGE ===
+Worked example
+Find the integral of x e^(2x) dx.
+Take u = x, so du = dx. Take dv = e^(2x) dx, so v = (1/2) e^(2x).
+Then the integral equals (1/2) x e^(2x) minus the integral of (1/2) e^(2x) dx.
+The remaining integral is (1/4) e^(2x), so the answer is (1/2) x e^(2x) - (1/4) e^(2x) + C.
+
+Common mistakes
+Losing the minus sign in front of the integral of v du.
+Finding v by differentiating dv instead of integrating it.
+Forgetting + C on an indefinite integral.
+
+Definite integrals
+For a definite integral, evaluate u v at both bounds and subtract, then subtract the definite integral of v du over the same bounds.
+
+Checking your answer
+Differentiate your answer. If you get the integrand back, the answer is right.

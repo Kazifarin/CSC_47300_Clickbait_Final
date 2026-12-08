@@ -1,0 +1,19 @@
+Problem Set 3: Integration Techniques
+MATH 2020 sample course. Invented problems for the Course Cram demo.
+
+Integration by parts
+1. Find the integral of x e^(3x) dx.
+2. Find the integral of x cos(2x) dx.
+3. Find the integral of x^2 e^x dx. You will need integration by parts twice.
+4. Find the integral of ln x dx.
+5. Evaluate the definite integral of x e^x dx from 0 to 1.
+
+Choose a method
+6. Find the integral of x e^(x^2) dx. Decide first whether integration by parts or u-substitution fits.
+7. Find the integral of x sin x dx.
+=== PAGE ===
+Trigonometric integrals and partial fractions
+8. Find the integral of sin^3 x dx.
+9. Find the integral of 1 / (x^2 - 1) dx using partial fractions.
+
+Show every step on its own line. Answers without steps receive no credit.
