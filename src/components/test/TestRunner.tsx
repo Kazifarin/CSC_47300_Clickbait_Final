@@ -97,7 +97,7 @@ function LevelPicker({ level, onChange, onStart }: { level: TestLevel; onChange:
           );
         })}
       </fieldset>
-      <button type="button" className="mt-4 min-h-11 rounded-md bg-primary px-4 text-white" onClick={onStart}>
+      <button type="button" className="mt-4 min-h-11 rounded-md bg-primary px-4 text-on-primary" onClick={onStart}>
         Start the {TEST_LEVEL_INFO[level].label} Test
       </button>
     </section>
@@ -118,7 +118,7 @@ function TeachBack({ onDone }: { onDone: () => void }) {
         <div className="space-y-2 text-sm">
           {reply.covered.length > 0 && <p>You covered: {reply.covered.join("; ")}.</p>}
           {reply.missing.length > 0 && <p className="text-muted">Worth remembering too: {reply.missing.join("; ")}.</p>}
-          <button type="button" className="min-h-11 rounded-md bg-primary px-4 text-white" onClick={onDone}>
+          <button type="button" className="min-h-11 rounded-md bg-primary px-4 text-on-primary" onClick={onDone}>
             Choose a level
           </button>
         </div>
@@ -136,7 +136,7 @@ function TeachBack({ onDone }: { onDone: () => void }) {
           </label>
           <textarea id="teach-back-text" value={text} onChange={(e) => setText(e.target.value)} rows={2} className="w-full rounded-md border border-line p-2 text-sm" />
           <div className="flex gap-2">
-            <button disabled={!text.trim()} className="min-h-11 rounded-md bg-ink px-4 text-sm text-white disabled:opacity-50">
+            <button disabled={!text.trim()} className="min-h-11 rounded-md bg-ink px-4 text-sm text-paper disabled:opacity-50">
               Done
             </button>
             <button
@@ -260,7 +260,7 @@ function TestSheet({ loaded, onRetake }: { loaded: LoadedSet; onRetake: () => vo
       {phase === "answering" && (
         <button
           type="button"
-          className="min-h-11 rounded-md bg-primary px-4 text-white"
+          className="min-h-11 rounded-md bg-primary px-4 text-on-primary"
           onClick={() => {
             setPhase("review");
             window.scrollTo({ top: 0, behavior: "smooth" });
@@ -295,7 +295,7 @@ function ReviewPanel({
   usePadsChanged(pads);
   const unconfirmed = questions.flatMap((q) => (q.kind === "ibp" ? (pads[q.id]?.getRows() ?? []).filter((r) => r.latex && !r.confirmed) : []));
   return (
-    <section ref={ref} tabIndex={-1} aria-labelledby="review" className="rounded-xl border-2 border-primary bg-white p-5 outline-none">
+    <section ref={ref} tabIndex={-1} aria-labelledby="review" className="rounded-xl border-2 border-primary bg-surface p-5 outline-none">
       <h2 id="review" className="mb-1 text-base font-semibold">
         Check how each line was read
       </h2>
@@ -304,22 +304,22 @@ function ReviewPanel({
         {questions.map((q, i) => (
           <li key={q.id}>
             <p className="mb-1 text-sm font-medium">Question {i + 1}</p>
-            {q.kind === "ibp" ? <ReviewLines pad={pads[q.id]} questionId={q.id} /> : <p className="text-sm">{methods[q.id] ? (methods[q.id] === "u-substitution" ? "u-substitution" : "Integration by parts") : <span className="text-amber-900">No answer chosen</span>}</p>}
+            {q.kind === "ibp" ? <ReviewLines pad={pads[q.id]} questionId={q.id} /> : <p className="text-sm">{methods[q.id] ? (methods[q.id] === "u-substitution" ? "u-substitution" : "Integration by parts") : <span className="text-revise">No answer chosen</span>}</p>}
           </li>
         ))}
       </ol>
       {unconfirmed.length > 0 && (
-        <p className="mt-4 text-sm text-amber-900">
+        <p className="mt-4 text-sm text-revise">
           {unconfirmed.length} handwritten line{unconfirmed.length === 1 ? " isn't" : "s aren't"} confirmed yet. Confirm or fix {unconfirmed.length === 1 ? "it" : "them"}, or {unconfirmed.length === 1 ? "it" : "they"} won&apos;t be marked.
         </p>
       )}
       {error && (
-        <p role="alert" className="mt-2 text-sm text-rose-700">
+        <p role="alert" className="mt-2 text-sm text-danger">
           {error}
         </p>
       )}
       <div className="mt-4 flex gap-2">
-        <button type="button" disabled={busy} onClick={onSubmit} className="min-h-11 rounded-md bg-primary px-4 text-white disabled:opacity-60">
+        <button type="button" disabled={busy} onClick={onSubmit} className="min-h-11 rounded-md bg-primary px-4 text-on-primary disabled:opacity-60">
           {busy ? "Marking…" : "Submit the Test"}
         </button>
         <button type="button" disabled={busy} onClick={onBack} className="min-h-11 rounded-md border border-line px-4 text-sm">
@@ -332,7 +332,7 @@ function ReviewPanel({
 
 function ReviewLines({ pad, questionId }: { pad?: PadController; questionId: string }) {
   const rows = usePadRows(pad).filter((r) => r.latex);
-  if (!rows.length) return <p className="text-sm text-amber-900">No lines written</p>;
+  if (!rows.length) return <p className="text-sm text-revise">No lines written</p>;
   return (
     <ul className="space-y-1">
       {rows.map((r) => (

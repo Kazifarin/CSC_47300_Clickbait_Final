@@ -88,7 +88,7 @@ export function UploadMaterials() {
         </div>
       )}
       {message && (
-        <p role="alert" className="mt-3 text-sm text-rose-700">
+        <p role="alert" className="mt-3 text-sm text-danger">
           {message}
         </p>
       )}

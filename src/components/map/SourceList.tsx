@@ -1,9 +1,9 @@
 import type { Source } from "@/lib/contracts";
 
 const STATUS: Record<Source["status"], { word: string; icon: string; tone: string }> = {
-  read: { word: "Read", icon: "✓", tone: "border-emerald-200 bg-emerald-50 text-emerald-800" },
-  "partly-read": { word: "Partly read", icon: "◐", tone: "border-amber-200 bg-amber-50 text-amber-900" },
-  "couldnt-read": { word: "Couldn't read", icon: "✗", tone: "border-rose-200 bg-rose-50 text-rose-800" },
+  read: { word: "Read", icon: "✓", tone: "border-verified/30 bg-verified-bg text-verified" },
+  "partly-read": { word: "Partly read", icon: "◐", tone: "border-revise/30 bg-revise-bg text-revise" },
+  "couldnt-read": { word: "Couldn't read", icon: "✗", tone: "border-danger/30 bg-danger-bg text-danger" },
 };
 
 export function StatusBadge({ status }: { status: Source["status"] }) {

@@ -51,7 +51,7 @@ async function WatchContent({ params }: Pick<PageProps<"/courses/[courseId]/[top
         )}
 
         {isIbp && (
-          <section aria-labelledby="replay-links" className="rounded-xl border border-line bg-white p-5">
+          <section aria-labelledby="replay-links" className="rounded-xl border border-line bg-surface p-5">
             <h2 id="replay-links" className="mb-2 text-base font-semibold">
               Jump to a step
             </h2>

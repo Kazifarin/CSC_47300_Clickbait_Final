@@ -18,9 +18,9 @@ export function StorySummary({ summary }: { summary: Summary }) {
       <p className="mb-4 text-base leading-relaxed">{summary.intro[language]}</p>
       <ol className="mb-4 grid gap-3 sm:grid-cols-2">
         {summary.steps.map((step, i) => (
-          <li key={i} className="rounded-lg border border-line bg-white p-3">
+          <li key={i} className="rounded-lg border border-line bg-surface p-3">
             <p className="mb-1 font-semibold">
-              <span className="mr-2 inline-flex size-6 items-center justify-center rounded-full bg-primary text-xs text-white">{i + 1}</span>
+              <span className="mr-2 inline-flex size-6 items-center justify-center rounded-full bg-primary text-xs text-on-primary">{i + 1}</span>
               {step.title[language]}
             </p>
             <p className="text-sm text-muted">{step.body[language]}</p>
@@ -38,7 +38,7 @@ export function StorySummary({ summary }: { summary: Summary }) {
           <strong className="mr-1">{MISTAKE[language]}:</strong>
           {summary.mistake[language]}
         </p>
-        <p className="rounded-lg border border-line bg-white p-3">
+        <p className="rounded-lg border border-line bg-surface p-3">
           <strong className="mr-1">{TRY[language]}:</strong>
           {summary.tryIt[language]}
         </p>

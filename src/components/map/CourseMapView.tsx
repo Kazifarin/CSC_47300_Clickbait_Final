@@ -70,7 +70,7 @@ export function CourseMapView({ base, links = [], note }: { base: Course; links?
                           {t.coveredByMaterials ? (
                             <>Sources: {t.citations.map((c) => `${sourceName.get(c.sourceId) ?? c.sourceId}${c.page ? ` p.${c.page}` : ""}`).join("; ")}</>
                           ) : (
-                            <span className="rounded bg-amber-50 px-1 text-amber-900">Not found in your materials</span>
+                            <span className="rounded bg-revise-bg px-1 text-revise">Not found in your materials</span>
                           )}
                         </p>
                       </div>

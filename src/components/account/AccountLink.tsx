@@ -21,12 +21,12 @@ export function AccountLink({ active }: { active?: boolean }) {
 
   if (username === undefined) return null; // still checking
   return (
-    <Link href={username ? "/profile" : "/login"} aria-current={active ? "page" : undefined}>
-      <svg viewBox="0 0 24 24" className="size-4 max-[370px]:hidden" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <Link href={username ? "/profile" : "/login"} className="site-account" aria-current={active ? "page" : undefined}>
+      <svg viewBox="0 0 24 24" className="size-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <circle cx="12" cy="8" r="4" />
         <path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" />
       </svg>
-      {username ?? "Log in"}
+      <span className="max-w-32 truncate max-[540px]:sr-only">{username ?? "Log in"}</span>
     </Link>
   );
 }

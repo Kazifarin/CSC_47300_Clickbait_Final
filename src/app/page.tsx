@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { UploadMaterials } from "@/components/map/UploadMaterials";
 import { Shell } from "@/components/ui/Shell";
+import { StarField } from "@/components/ui/StarField";
 import { StudyIcon } from "@/components/ui/StudyIcon";
 import { COURSES } from "@/lib/content";
 
@@ -15,6 +16,7 @@ export default function Home() {
   return (
     <Shell wide active="library">
       <section className="home-hero" aria-labelledby="home-title">
+        <StarField />
         <div className="hero-copy">
           <h1 id="home-title">Know what to{" "}<em>study next.</em></h1>
           <p>Turn your syllabus, notes, and problem sets into a study plan for your class.</p>
@@ -28,6 +30,7 @@ export default function Home() {
         </div>
 
         <div className="hero-map">
+          <div className="hero-orbit" aria-hidden="true" />
           <div className="hero-route">
             <div className="route-label"><StudyIcon name="map" className="size-4" /> Sample study route</div>
             <h2>Integration by parts</h2>

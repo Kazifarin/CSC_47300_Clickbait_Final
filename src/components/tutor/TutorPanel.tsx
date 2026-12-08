@@ -130,7 +130,7 @@ export function TutorPanel({
         {entries.length === 0 && <li className="text-muted">Check a line or ask a question.</li>}
         {entries.map((entry, i) => (
           <li key={i} className={entry.who === "tutor" ? "" : "text-right"}>
-            <span className={`inline-block rounded-lg px-3 py-2 ${entry.who === "tutor" ? "bg-paper" : "bg-primary text-white"}`}>
+            <span className={`inline-block rounded-lg px-3 py-2 ${entry.who === "tutor" ? "bg-paper" : "bg-primary text-on-primary"}`}>
               {entry.text}
             </span>
             {entry.note && <span className="ml-2 text-xs text-muted">({entry.note})</span>}
@@ -149,7 +149,7 @@ export function TutorPanel({
           placeholder="Ask the tutor…"
           className="flex-1 rounded-lg border border-line bg-surface px-3 py-2 text-sm"
         />
-        <button type="submit" disabled={!draft.trim()} className="rounded-lg bg-primary px-3 py-2 text-sm text-white disabled:opacity-40">
+        <button type="submit" disabled={!draft.trim()} className="rounded-lg bg-primary px-3 py-2 text-sm text-on-primary disabled:opacity-40">
           Send
         </button>
       </form>
