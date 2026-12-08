@@ -1,154 +1,86 @@
-# CSC_47300_Clickbait_Final
-CSc 47300 Web Design: team project repository
 # Course Cram
 
-Course Cram turns the materials from your actual class into a study path:
-see how a concept works (Watch), practice it with a live tutor that checks
-every step (Practice), then prove you can do it on your own (Test).
+**Team Clickbait, CSc 47300 Web Design final project (Fall 2026)**
 
+Course Cram turns your class materials into a study path. Upload your syllabus to get a course map and a study plan, watch a short lesson, practice with an AI tutor while a checker marks every step, then take a Test.
 
-## Two rules everything follows
+## Team
 
-1. **The checker decides, the AI explains.** Calculus steps are verified by
-   differentiating and comparing at random points; code is verified by
-   running tests. No model ever decides whether work is correct.
-2. **The app decides when the tutor speaks.** The Response Gate
-   (`src/lib/tutor/gate.ts`) keeps the tutor silent while the student writes,
-   types or talks, and fully closed during the Test.
+| Member | Features |
+| --- | --- |
+| Ferdosi Hossain | Test: exam generator and grading |
+| _(name)_ | Lesson video, AI tutor chat, Practice |
+| Kazi Mehzabin (Rin) | Syllabus upload and course map, Study plan |
+| _(name)_ | Login and profile |
 
-## Demo scope
+## Features
 
-- **Calc II:** full loop for integration by parts (map, lesson, handwriting
-  practice with voice tutor, Test, Replay that step).
-- **Algorithms and Data Structures:** heapsort Practice only, started after
-  the Calc II topic works end to end.
-- **Languages:** English, Spanish, French. Math notation is never translated.
+1. **Login (shown first).** Username and password. Any page sends a logged-out visitor to `/login`.
+2. **Upload syllabus.** PDFs become a course map of units and topics, with page references. Works for any course, not just Calc II.
+3. **Study plan.** Topics tested, scores, and a day-by-day plan up to the exam date.
+4. **Lesson video.** An animated story video with captions, read aloud in English, Spanish or French.
+5. **AI tutor chat.** Gemini gives hints in English. It never decides if work is right; the checker does.
+6. **Practice.** One step per line; "Check this step" marks each line right or wrong.
+7. **Test.** New problems each time, scored per skill with partial credit, and a link back to the part of the video to replay.
 
-## Setup
+## Course requirements
 
-Requires Node.js 20.9 or newer.
+- **CSR:** the login, profile, practice and Test pages run in the browser and load their data from the API.
+- **Backend feature with dynamic routing:** `/api/users/[username]` loads and saves one user's data (`src/app/api/users/[username]/route.ts`).
+- **User profile page:** `/profile` (`src/components/account/ProfileView.tsx`).
+- **Content unique to each user:** Test results, uploaded course maps, warm-up results and "in your own words" answers, saved to the user's account.
+
+## Tech stack
+
+- **HTML:** written as JSX inside React components; `src/app/layout.tsx` holds `<html>` and `<body>`.
+- **CSS:** `src/app/globals.css`, CSS modules (`account.module.css`, `story.module.css`) and Tailwind CSS.
+- **JavaScript / TypeScript:** all app code (`.ts`, `.tsx`), plus scripts in `scripts/`.
+- **React 19 and Next.js 16:** pages in `src/app`, components in `src/components`.
+- **Node.js backend:** API routes in `src/app/api` (login, saved data, syllabus reader, AI tutor, Test grading); `src/proxy.ts` sends logged-out visitors to login.
+- **AI:** Google Gemini (`@google/genai`). **Math checking:** Compute Engine. **Math input:** MathLive and KaTeX.
+
+## Run it
+
+Needs Node.js 20.9 or newer.
 
 ```bash
 npm install
-cp .env.example .env.local   # then add your keys and model names
-npm run dev                  # http://localhost:3000
+npm run dev          # http://localhost:3000
 ```
+
+For the AI tutor, create a file named `.env.local` next to `package.json`:
+
+```
+GEMINI_API_KEY=your-key-here
+GEMINI_TEXT_MODEL=gemini-3.5-flash-lite
+```
+
+Get a free key at aistudio.google.com → Get API key. Never commit `.env.local` (it's in `.gitignore`). Without a key everything still works, and the tutor gives built-in replies instead of AI answers.
+
+Then open the app, click **Create account**, and log in.
 
 | Script | Does |
 | --- | --- |
-| `npm run dev` | Start the dev server |
+| `npm run dev` | Start the app |
 | `npm run build` | Production build |
-| `npm run typecheck` | Generate route types, then `tsc --noEmit` |
+| `npm run typecheck` | Type check |
 | `npm run lint` | ESLint |
-| `npm test` | Vitest unit tests (`tests/unit`) |
-| `npm run eval:report` | Student-bot sessions, plain-chatbot comparison and every fixture; writes `docs/evidence.md` |
-| `npm run release:check` | Settings, key scan, then typecheck, lint, test and build (see `docs/release.md`) |
-| `npm run eval:classifier` | Turn-classifier accuracy on 30 labelled messages (needs the dev server and a key) |
+| `npm test` | Unit tests (`tests/unit`) |
 
 ## Project map
 
 ```
-docs/course-cram-plan.md       Product and hackathon plan
-src/app/                       Pages and API routes
-  page.tsx                     Upload + sample courses
-  courses/[courseId]/          Course map
-  courses/[courseId]/[topicId]/{watch,practice,test}/
-  dashboard/                   Study plan: coverage apart from performance
-  api/{ingest,map,lesson,links}/   Server routes (stubs)
-  api/evaluate                 Scores a Test with the checker, then one feedback sentence
-  api/voice/token, api/ink/token            Short-lived credentials
-  api/transcribe               Student speech -> text (the tutor never hears the mic)
-  api/tutor, api/classify      Chat tutor reply; intent of each student turn
-  dev/session, dev/voice, dev/tutor, dev/code-tutor   Dev-only checks: event log, voice spike,
-                               tutor (chat, voice, Practice flow, languages), heapsort code tutor
-src/components/                map, lesson, pad, editor, tutor, test, dashboard
-src/lib/contracts/             Zod schemas: course, skills, lines, verdicts, events
-src/lib/tutor/                 Response Gate, tutor context, classifier, observer,
-                               leak check, voice client
-src/lib/checker/calculus/      Integration-by-parts checker, numeric equivalence, line grammar (README.md)
-src/lib/checker/code/          Heapsort checker types; the checks are public/checkers/heapsort.py (Pyodide)
-src/lib/generator/             New problems with known, verified answers
-src/lib/scoring/               Test sets and checker-backed rubric scoring
-src/lib/evaluator/             One feedback sentence from checked results; skill -> lesson beat
-src/lib/eval/                  Student-bot scripts and the evaluation harness
-src/lib/ingest/                PDF/link reading and the map builder
-src/lib/session/               Event bus and append-only session log (IndexedDB)
-src/lib/i18n/                  English, Spanish, French: Live API codes and screen text
-src/content/                   Sample courses, skills, mistakes, hints, lesson beats
-tests/unit/                    Unit tests (npm test)
-tests/eval/                    The evidence report (npm run eval:report)
-tests/fixtures/                Labelled checker lines, hand-marked Test sheets,
-                               labelled utterances, known heapsort versions
+src/app/            Pages (one folder per web address) and api/ (the Node.js backend)
+src/components/     React components: account, map, dashboard, lesson, pad, tutor, test, ui
+src/lib/            Logic: math checker, tutor, Test generator and scoring, syllabus reader, accounts
+src/content/        Data (JSON): the sample Calc II course, hints, lesson text, sample PDFs
+public/             Images
+tests/              Unit tests
 ```
-
-## Evidence
-
-Full table: [`docs/evidence.md`](docs/evidence.md), regenerated by `npm run eval:report`.
-
-| What | Result |
-| --- | --- |
-| Integration-by-parts lines give the labelled verdict and reason code | 24 of 24 |
-| Generated problems whose answer verifies before display | 50 of 50 |
-| Hand-marked Test sheets scored the same by the scoring function | 3 of 3 |
-| Heapsort targeted tests that fail only on their own buggy version | 8 of 8 |
-| Unwanted tutor interruptions in 10 scripted sessions (offline) | 0 with the gate; 6 for a plain chatbot policy |
 
 ## Limits
 
-- **Integration by parts only.** The checker accepts the grammar in
-  `src/lib/checker/calculus/README.md`; other forms get "I can't check this
-  form yet", never a guess. Evaluated brackets inside a step aren't checked.
-- **Offline evidence.** The interruption numbers above use the keyword
-  classifier and a stand-in reply. Run `EVAL_BASE_URL=http://localhost:3000
-  npm run eval:report` with the dev server and a key for live numbers.
-- **Translations are drafts** until a native speaker approves them
-  (`_review` field in `hints.es.json` and `hints.fr.json`).
-- **Heapsort is Practice only.** Its Test isn't built.
-- **One code problem so far.** The editor, Run tests panel and code tutor
-  work for any entry in `src/lib/checker/code/problems.ts`. A new topic
-  needs its own Python checker with targeted tests and its hints, skills and
-  mistakes files; `tests/unit/code-problems.test.ts` checks each entry.
-- **The leak check compares in order.** Spoken, plain and LaTeX forms are
-  normalized ("one half x e to the two x" matches `\frac{1}{2}xe^{2x}`), but
-  the same answer said in a different term order isn't caught unless that
-  form is listed.
-- **The scoring rule** gives credit for earlier steps when the final answer
-  verifies, since it can't be reached without them.
-- **Course maps without a key** come from the syllabus's own "Unit n:" and
-  "Week n:" lines, and summaries quote the materials word for word. The
-  model paths for the map, the summary and the link search are written but
-  untested without `GEMINI_API_KEY`.
-- **Citations are checked by word overlap**, not meaning: a page is cited
-  only if it contains every word of the topic's name, and a summary
-  sentence is kept only if most of its words are on its page.
-- **Links are opened from the server.** Private addresses are refused at
-  every redirect, but a public name that resolves to a private address
-  (DNS rebinding) isn't blocked.
-- **Uploaded maps live in this browser** (IndexedDB), like attempts and edits.
-
-## Main libraries
-
-| Need | Library |
-| --- | --- |
-| App framework | Next.js 16, React 19, Tailwind CSS 4 |
-| Voice tutor and AI calls | `@google/genai` (Gemini, Gemini Live) |
-| Math checking | `@cortex-js/compute-engine` |
-| Math input and display | `mathlive`, `katex` |
-| Handwriting strokes | `perfect-freehand` (+ Mathpix digital ink API) |
-| Lesson animation | `motion` |
-| Schemas | `zod` |
-| Course map reordering | `@dnd-kit/*` |
-| PDF text | `unpdf` |
-| Browser storage | `idb-keyval` |
-| Python sandbox (heapsort) | Pyodide, loaded from its CDN in a web worker; checks in `public/checkers/heapsort.py` |
-
-## Reused work
-
-Third-party components the checker relies on: Compute Engine (parsing,
-differentiation and evaluation of student math) and Pyodide (running heapsort
-code in the browser). The checker's own logic, the problem templates, the
-hints and the test inputs were written for this project. List anything else
-reused here before submitting.
-
-## Privacy
-Demo uses invented course materials only. Audio is never stored. Uploaded materials stay private to the student who uploaded them.
+- Lessons, Practice and the Test are built for integration by parts. Other topics from an uploaded syllabus show "Lesson coming soon".
+- Accounts live in `data/users.json` on the computer running the app (not in Git). A real deployment would use a database.
+- Without a Gemini key, course maps come from the syllabus's own "Unit 1:", "Week 1:" or dated lines.
+- Spanish and French video captions are drafts.

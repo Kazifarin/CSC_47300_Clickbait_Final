@@ -1,0 +1,18 @@
+import type { Metadata } from "next";
+// Self-hosted fonts: no network call to Google Fonts at build time (venue wifi safe).
+import { GeistSans } from "geist/font/sans";
+import { GeistMono } from "geist/font/mono";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  title: "Course Cram",
+  description: "Turn your class materials into a checked study path: Watch, Practice, Test.",
+};
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable} h-full antialiased`}>
+      <body className="flex min-h-full flex-col font-sans">{children}</body>
+    </html>
+  );
+}
