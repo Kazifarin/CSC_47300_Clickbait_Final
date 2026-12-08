@@ -10,7 +10,7 @@ Course Cram turns your class materials into a study path. Upload your syllabus t
 | --- | --- |
 | Ferdosi Hossain | Test: exam generator and grading |
 | Rahat Hossain | Lesson video, AI tutor chat, Practice |
-| Kazi Mehzabin (Rin) | Syllabus upload and course map, Study plan |
+| Kazi Mehzabin | Syllabus upload and course map, Study plan |
 | Aung Latt | Login and profile |
 
 ## Features
