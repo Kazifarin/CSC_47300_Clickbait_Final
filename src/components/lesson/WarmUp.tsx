@@ -36,7 +36,7 @@ export function WarmUp({ topicId }: { topicId: string }) {
   };
 
   return (
-    <section aria-labelledby="warmup" className="rounded-xl border border-line bg-white p-5">
+    <section aria-labelledby="warmup" className="rounded-xl border border-line bg-surface p-5">
       <div className="mb-3 flex items-baseline justify-between gap-2">
         <h2 id="warmup" className="text-base font-semibold">
           Warm-up: two quick checks
@@ -65,7 +65,7 @@ export function WarmUp({ topicId }: { topicId: string }) {
                   ))}
                 </div>
                 {checked && (
-                  <p className={`mt-2 text-sm ${missed ? "text-amber-900" : "text-emerald-800"}`}>
+                  <p className={`mt-2 text-sm ${missed ? "text-revise" : "text-verified"}`}>
                     {missed ? `✗ ${q.refresher}` : "✓ Right."}
                   </p>
                 )}
@@ -76,11 +76,11 @@ export function WarmUp({ topicId }: { topicId: string }) {
       </ol>
       <div className="mt-4">
         {checked ? (
-          <button type="button" className="min-h-11 rounded-md bg-ink px-4 text-sm text-white" onClick={() => finish({ correct: result.correct, total: result.total })}>
+          <button type="button" className="min-h-11 rounded-md bg-ink px-4 text-sm text-paper" onClick={() => finish({ correct: result.correct, total: result.total })}>
             {result.correct === result.total ? "Start the lesson" : "Got it, start the lesson"}
           </button>
         ) : (
-          <button type="button" className="min-h-11 rounded-md bg-ink px-4 text-sm text-white" onClick={() => setChecked(true)}>
+          <button type="button" className="min-h-11 rounded-md bg-ink px-4 text-sm text-paper" onClick={() => setChecked(true)}>
             Check
           </button>
         )}

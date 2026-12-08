@@ -24,9 +24,9 @@
 .input {
   min-height: 2.75rem;
   padding: 0 0.85rem;
-  border: 1px solid #b9c6b5;
+  border: 1px solid var(--line);
   border-radius: 0.65rem;
-  background: #fff;
+  background: var(--surface);
   font-size: 1rem;
   font-weight: 400;
   color: var(--ink);
@@ -60,21 +60,21 @@
 
 .primary {
   background: var(--primary);
-  color: #fff;
+  color: var(--on-primary);
 }
 
 .primary:hover:not(:disabled) {
-  background: #153e30;
+  background: var(--primary-hover);
 }
 
 .secondary {
   border: 1px solid var(--line);
-  background: #fff;
+  background: var(--surface);
   color: var(--ink);
 }
 
 .secondary:hover:not(:disabled) {
-  background: #eef2e8;
+  background: var(--surface-active);
 }
 
 .primary:disabled,
@@ -216,7 +216,7 @@
   gap: 0.5rem;
   padding: 0.75rem 0.9rem;
   border-radius: 0.7rem;
-  background: #f3f5ee;
+  background: var(--surface-soft);
   font-size: 0.9rem;
 }
 
@@ -231,7 +231,7 @@
   height: 0.5rem;
   overflow: hidden;
   border-radius: 999px;
-  background: #dfe6da;
+  background: var(--surface-active);
 }
 
 .barFill {

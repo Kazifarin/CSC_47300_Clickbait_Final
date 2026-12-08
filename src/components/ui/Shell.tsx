@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { AccountLink } from "@/components/account/AccountLink";
 import { StudyIcon } from "./StudyIcon";
+import { ThemeToggle } from "./ThemeToggle";
 
 export function Shell({ children, wide, active }: { children: ReactNode; wide?: boolean; active?: "library" | "plan" | "account" }) {
   return (
@@ -10,7 +11,7 @@ export function Shell({ children, wide, active }: { children: ReactNode; wide?: 
         <div className="site-header-inner">
           <Link href="/" className="site-brand">
             <span className="site-mark"><StudyIcon name="map" /></span>
-            <span>Course Cram</span>
+            <span className="max-[440px]:sr-only">Course Cram</span>
           </Link>
           <nav aria-label="Main navigation" className="site-nav">
             <Link href="/" aria-current={active === "library" ? "page" : undefined}>
@@ -21,6 +22,7 @@ export function Shell({ children, wide, active }: { children: ReactNode; wide?: 
               Study plan
             </Link>
             <AccountLink active={active === "account"} />
+            <ThemeToggle />
           </nav>
         </div>
       </header>

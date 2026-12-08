@@ -13,11 +13,11 @@ import { MathField } from "./MathField";
  * and no Check button: rows are only collected for scoring.
  */
 const LABELS: Record<VerdictStatus, { icon: string; word: string; tone: string }> = {
-  verified: { icon: "✓", word: "Checked", tone: "text-emerald-700 bg-emerald-50 border-emerald-200" },
-  "needs-revision": { icon: "✗", word: "Take another look", tone: "text-amber-800 bg-amber-50 border-amber-200" },
-  incomplete: { icon: "…", word: "Unfinished", tone: "text-slate-700 bg-slate-50 border-slate-200" },
-  unsupported: { icon: "?", word: "Can't check this form yet", tone: "text-slate-700 bg-slate-50 border-slate-200" },
-  "cant-read": { icon: "?", word: "Can't read this line", tone: "text-slate-700 bg-slate-50 border-slate-200" },
+  verified: { icon: "✓", word: "Checked", tone: "text-verified bg-verified-bg border-verified/30" },
+  "needs-revision": { icon: "✗", word: "Take another look", tone: "text-revise bg-revise-bg border-revise/30" },
+  incomplete: { icon: "…", word: "Unfinished", tone: "text-muted bg-paper border-line" },
+  unsupported: { icon: "?", word: "Can't check this form yet", tone: "text-muted bg-paper border-line" },
+  "cant-read": { icon: "?", word: "Can't read this line", tone: "text-muted bg-paper border-line" },
 };
 
 /** The tutor stays quiet while the student types; one "typing" event every half second is enough. */
@@ -91,7 +91,7 @@ export function MathPad({
                   </span>
                 )}
                 {mode !== "test" && row.latex && (
-                  <button type="button" className="min-h-11 rounded-md bg-ink px-3 text-white" onClick={() => runCheck(row)}>
+                  <button type="button" className="min-h-11 rounded-md bg-ink px-3 text-paper" onClick={() => runCheck(row)}>
                     Check this step
                   </button>
                 )}

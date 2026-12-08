@@ -123,7 +123,7 @@ function CoursePlan({
               <li key={topic.id} className="flex flex-wrap items-center justify-between gap-2 py-2 text-sm">
                 <div>
                   <span className="font-medium">{topic.name}</span>
-                  {needsReview && <span className="ml-2 rounded bg-amber-50 px-1 text-xs text-amber-900">Needs review</span>}
+                  {needsReview && <span className="ml-2 rounded bg-revise-bg px-1 text-xs text-revise">Needs review</span>}
                   <p className="text-xs text-muted">
                     Latest {pct(score!)} ({a!.latest.earned} of {a!.latest.possible} points, {a!.latest.questions} questions)
                     {a!.count > 1 && ` · first ${pct(scoreOf(a!.first))} · ${a!.count} attempts`}

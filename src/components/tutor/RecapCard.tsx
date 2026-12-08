@@ -32,7 +32,7 @@ export function RecapCard({
           <button type="button" onClick={() => onAction("next-problem")} className="rounded-lg border border-line bg-surface px-3 py-1.5">
             Next problem
           </button>
-          <button type="button" onClick={() => onAction("start-test")} className="rounded-lg bg-primary px-3 py-1.5 text-white">
+          <button type="button" onClick={() => onAction("start-test")} className="rounded-lg bg-primary px-3 py-1.5 text-on-primary">
             Start Test
           </button>
           <button type="button" onClick={() => onAction("replay-lesson")} className="rounded-lg border border-line bg-surface px-3 py-1.5">

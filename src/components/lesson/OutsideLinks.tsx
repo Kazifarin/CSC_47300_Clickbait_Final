@@ -19,7 +19,7 @@ export function OutsideLinks({ topicId, topicName, courseName }: { topicId: stri
   }, [topicId, topicName, courseName]);
 
   return (
-    <section aria-labelledby="outside-links" className="rounded-xl border border-line bg-white p-5">
+    <section aria-labelledby="outside-links" className="rounded-xl border border-line bg-surface p-5">
       <h2 id="outside-links" className="mb-1 text-base font-semibold">
         Outside links
       </h2>

@@ -91,7 +91,7 @@ export function MathField({
       ref={ref as never}
       aria-label={label}
       math-virtual-keyboard-policy="auto"
-      class="block min-h-11 w-full rounded-md border border-line bg-white px-2 py-1 text-lg focus-within:outline-2 focus-within:outline-accent"
+      class="block min-h-11 w-full rounded-md border border-line bg-surface px-2 py-1 text-lg focus-within:outline-2 focus-within:outline-primary"
     />
   );
 }

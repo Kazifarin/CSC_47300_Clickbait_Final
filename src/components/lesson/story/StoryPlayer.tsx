@@ -230,7 +230,7 @@ export function StoryPlayer<V>({
 
   if (!checked) {
     return (
-      <section className="rounded-xl border border-amber-300 bg-amber-50 p-6 text-sm text-amber-900">
+      <section className="rounded-xl border border-revise/30 bg-revise-bg p-6 text-sm text-revise">
         This lesson&apos;s worked example didn&apos;t pass the checker, so the video isn&apos;t shown.
       </section>
     );
@@ -357,7 +357,7 @@ export function StoryPlayer<V>({
                 <select
                   value={language}
                   onChange={(e) => setStudyLanguage(e.target.value as LanguageId)}
-                  className="min-h-9 rounded-md border border-line bg-white px-2"
+                  className="min-h-9 rounded-md border border-line bg-surface px-2"
                   aria-label={ui.language}
                 >
                   {LANGUAGES.map((l) => (
@@ -384,7 +384,7 @@ export function StoryPlayer<V>({
                   goTo(chapterStarts[i] ? timeline.indexOf(chapterStarts[i]) : 0);
                 }}
                 aria-current={started && shot.chapter.id === c.id ? "step" : undefined}
-                className={`flex min-h-11 items-center rounded-md border px-3 ${started && shot.chapter.id === c.id ? "border-ink bg-ink text-white" : "border-line bg-white"}`}
+                className={`flex min-h-11 items-center rounded-md border px-3 ${started && shot.chapter.id === c.id ? "border-ink bg-ink text-paper" : "border-line bg-surface"}`}
                 data-skill={c.skillIds.join(" ") || undefined}
               >
                 {i + 1}. {c.title[language]}

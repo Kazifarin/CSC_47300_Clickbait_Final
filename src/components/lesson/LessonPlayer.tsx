@@ -85,7 +85,7 @@ export function LessonPlayer({ beats, verified }: { beats: LessonBeat[]; verifie
 
   if (!verified) {
     return (
-      <section className="rounded-xl border border-amber-300 bg-amber-50 p-6 text-sm text-amber-900">
+      <section className="rounded-xl border border-revise/30 bg-revise-bg p-6 text-sm text-revise">
         This lesson&apos;s worked example didn&apos;t pass the checker, so it isn&apos;t shown.
       </section>
     );
@@ -104,7 +104,7 @@ export function LessonPlayer({ beats, verified }: { beats: LessonBeat[]; verifie
                 go(i);
               }}
               aria-current={i === beat ? "step" : undefined}
-              className={`flex min-h-11 items-center rounded-md border px-3 ${i === beat ? "border-ink bg-ink text-white" : "border-line"}`}
+              className={`flex min-h-11 items-center rounded-md border px-3 ${i === beat ? "border-ink bg-ink text-paper" : "border-line"}`}
             >
               {i + 1}. {x.title.split(":")[0]}
             </a>
@@ -127,7 +127,7 @@ export function LessonPlayer({ beats, verified }: { beats: LessonBeat[]; verifie
         <button type="button" onClick={back} disabled={beat === 0 && frame === 0} className="min-h-11 rounded-md border border-line px-3 disabled:opacity-40">
           ◀ Back
         </button>
-        <button type="button" onClick={() => setPlaying((p) => !p)} className="min-h-11 rounded-md bg-ink px-4 text-white">
+        <button type="button" onClick={() => setPlaying((p) => !p)} className="min-h-11 rounded-md bg-ink px-4 text-paper">
           {playing ? "Pause" : "Play"}
         </button>
         <button type="button" onClick={forward} disabled={isLast} className="min-h-11 rounded-md border border-line px-3 disabled:opacity-40">

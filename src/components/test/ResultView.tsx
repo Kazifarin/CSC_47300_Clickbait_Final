@@ -52,7 +52,7 @@ export function ResultView({
         {feedback.lineIds.length > 0 && (
           <ul className="mt-2 space-y-1 text-sm">
             {feedback.lineIds.map((id) => (
-              <li key={id} className="rounded-md bg-amber-50 px-2 py-1">
+              <li key={id} className="rounded-md bg-revise-bg px-2 py-1">
                 <span className="mr-2 text-xs text-muted">Your line</span>
                 <Tex latex={lines[id] ?? ""} />
               </li>
@@ -83,7 +83,7 @@ export function ResultView({
               <li key={s.id} className="text-sm" data-skill={s.id}>
                 <div className="flex justify-between gap-2">
                   <span>{SKILL_NAME.get(s.id)}</span>
-                  <span className={share < NEEDS_REVIEW_BELOW ? "text-amber-900" : "text-muted"}>
+                  <span className={share < NEEDS_REVIEW_BELOW ? "text-revise" : "text-muted"}>
                     {b.earned} of {b.possible}
                   </span>
                 </div>
