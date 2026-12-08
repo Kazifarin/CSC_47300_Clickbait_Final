@@ -9,9 +9,9 @@ Course Cram turns your class materials into a study path. Upload your syllabus t
 | Member | Features |
 | --- | --- |
 | Ferdosi Hossain | Test: exam generator and grading |
-| _(name)_ | Lesson video, AI tutor chat, Practice |
+| Rahat Hossain | Lesson video, AI tutor chat, Practice |
 | Kazi Mehzabin (Rin) | Syllabus upload and course map, Study plan |
-| _(name)_ | Login and profile |
+| Aung Latt | Login and profile |
 
 ## Features
 
@@ -85,8 +85,3 @@ tests/              Unit tests
 - Without a Gemini key, course maps come from the syllabus's own "Unit 1:", "Week 1:" or dated lines.
 - Spanish and French video captions are drafts.
 
-## Credits
-
-- The tutor's Response Gate (the app, not the AI, decides when the tutor may speak) is adapted from [Master Leeter](https://github.com/ATMmonitor667/Master_Leeter).
-- The hint text in `src/content` was written by Pritom.
-- Math checking uses Compute Engine; math input and display use MathLive and KaTeX.
