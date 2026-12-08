@@ -1,0 +1,59 @@
+{
+  "topicId": "integration-by-parts",
+  "_note": "Beat outline for the authored lesson template. The AI fills the script; the checker verifies the example first.",
+  "example": "\\int x e^{2x}\\,dx",
+  "beats": [
+    {
+      "id": "origin",
+      "skillIds": [
+        "apply-sign"
+      ],
+      "title": "Where the formula comes from: product rule, integrated and rearranged"
+    },
+    {
+      "id": "choose",
+      "skillIds": [
+        "choose-u-dv"
+      ],
+      "title": "Choose u (blue, differentiated) and dv (orange, integrated)"
+    },
+    {
+      "id": "transform",
+      "skillIds": [
+        "find-du-v"
+      ],
+      "title": "Find du and v"
+    },
+    {
+      "id": "assemble",
+      "skillIds": [
+        "apply-sign"
+      ],
+      "title": "Assemble uv minus the integral of v du; the minus sign pulses"
+    },
+    {
+      "id": "finish",
+      "skillIds": [
+        "finish-integral",
+        "constant-or-bounds"
+      ],
+      "title": "Finish the easier integral and add + C"
+    },
+    {
+      "id": "verify",
+      "skillIds": [
+        "finish-integral"
+      ],
+      "title": "Differentiate the answer to get the integrand back"
+    }
+  ],
+  "replay": {
+    "choose-method": "choose",
+    "choose-u-dv": "choose",
+    "find-du-v": "transform",
+    "apply-sign": "assemble",
+    "finish-integral": "finish",
+    "constant-or-bounds": "finish"
+  },
+  "_replayNote": "Which beat 'Replay that step' opens for each skill (M4.1)."
+}
